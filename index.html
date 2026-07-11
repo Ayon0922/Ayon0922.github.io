@@ -1,69 +1,286 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Ayon | Data Science Portfolio</title>
-    <link rel="stylesheet" href="style.css">
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Ayon Rahman — Data Engineering & Analytics</title>
+<meta name="description" content="Ayon Rahman — Computer Science student at UMBC focused on data engineering and analytics. Building reliable ETL pipelines, clean data models, and tools that turn messy data into something people can trust." />
+<meta name="author" content="Ayon Rahman" />
+<meta name="theme-color" content="#0d1117" />
+<link rel="canonical" href="https://ayon0922.github.io/" />
+
+<!-- Social preview -->
+<meta property="og:type" content="website" />
+<meta property="og:title" content="Ayon Rahman — Data Engineering & Analytics" />
+<meta property="og:description" content="CS student at UMBC building ETL pipelines, clean data models, and tools that turn messy data into something people can trust." />
+<meta property="og:url" content="https://ayon0922.github.io/" />
+<meta name="twitter:card" content="summary" />
+
+<!-- Emoji favicon (no external file needed) -->
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%93%8A%3C/text%3E%3C/svg%3E" />
+
+<link rel="stylesheet" href="style.css" />
 </head>
 <body>
+<a class="skip-link" href="#main">Skip to content</a>
 
-    <header>
-        <div class="container">
-            <h1>Ayon</h1>
-            <p>Computer Science Student @ UMBC | Aspiring Data Scientist</p>
+<!-- ─── Top nav ─────────────────────────────── -->
+<header class="site-header">
+  <div class="container nav">
+    <a class="brand" href="#top" aria-label="Ayon Rahman — home">
+      <span class="brand-mark" aria-hidden="true">AR</span>
+      <span>Ayon Rahman</span>
+    </a>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="#about">About</a>
+      <a href="#skills">Skills</a>
+      <a href="#projects">Projects</a>
+      <a href="#experience">Experience</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <!-- ─── Hero ──────────────────────────────── -->
+  <section id="top" class="hero" aria-labelledby="hero-heading">
+    <div class="container">
+      <p class="eyebrow" data-reveal>Data Engineering &amp; Analytics</p>
+      <h1 id="hero-heading" data-reveal>Hi, I'm Ayon Rahman.</h1>
+      <p class="lede" data-reveal>
+        Computer Science student at <strong>UMBC</strong>. I build reliable data
+        pipelines, clean relational models, and tools that turn messy real-world
+        data into something people can actually trust.
+      </p>
+      <div class="hero-cta" data-reveal>
+        <a class="btn btn-primary" href="#projects">View projects</a>
+        <a class="btn" href="https://github.com/Ayon0922" target="_blank" rel="noopener">GitHub ↗</a>
+        <a class="btn" href="https://www.linkedin.com/in/ayonrahman0922" target="_blank" rel="noopener">LinkedIn ↗</a>
+        <!-- Add Ayon-Rahman-Resume.pdf to the repo root (the file is in this folder) -->
+        <a class="btn" href="Ayon-Rahman-Resume.pdf" target="_blank" rel="noopener">Résumé</a>
+      </div>
+      <p class="hero-meta" data-reveal>📍 Baltimore, MD &nbsp;·&nbsp; Open to data engineering / analytics internships</p>
+    </div>
+  </section>
+
+  <!-- ─── About ─────────────────────────────── -->
+  <section id="about" class="section" aria-labelledby="about-heading">
+    <div class="container">
+      <h2 id="about-heading"><span class="sec-num">01</span> About</h2>
+      <div class="prose" data-reveal>
+        <p>
+          I care about correctness and good schema design — the unglamorous work
+          that makes data trustworthy. My focus is the full path from raw source
+          to usable insight: modeling the data, writing performant SQL, and
+          building ETL that cleans and validates instead of blindly loading.
+        </p>
+        <p>
+          Most of my projects come from real problems. My most recent one replaced
+          a fragile stack of shared spreadsheets with a single app that flags bad
+          data before it can cause a mistake — because when a system is used to
+          charge people, "close enough" isn't good enough.
+        </p>
+        <p class="edu">
+          <strong>Education</strong> — B.S. Computer Science, University of Maryland,
+          Baltimore County (UMBC) · Expected May 2027. Coursework: Data Structures,
+          Database Management Systems, Design &amp; Algorithms, Linear Algebra, Statistics.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── Skills ────────────────────────────── -->
+  <section id="skills" class="section" aria-labelledby="skills-heading">
+    <div class="container">
+      <h2 id="skills-heading"><span class="sec-num">02</span> Technical Skills</h2>
+      <div class="skill-groups" data-reveal>
+        <div class="skill-group">
+          <h3>Languages &amp; Query</h3>
+          <ul class="badges">
+            <li class="badge">Python</li>
+            <li class="badge">SQL</li>
+            <li class="badge">PostgreSQL</li>
+            <li class="badge">C++</li>
+            <li class="badge">JavaScript</li>
+          </ul>
         </div>
-    </header>
+        <div class="skill-group">
+          <h3>Data &amp; Analytics</h3>
+          <ul class="badges">
+            <li class="badge">Pandas</li>
+            <li class="badge">NumPy</li>
+            <li class="badge">ETL Pipelines</li>
+            <li class="badge">DBMS / Data Modeling</li>
+            <li class="badge">Tableau</li>
+            <li class="badge">Power BI</li>
+            <li class="badge">Excel</li>
+          </ul>
+        </div>
+        <div class="skill-group">
+          <h3>Frameworks &amp; Tools</h3>
+          <ul class="badges">
+            <li class="badge">Flask</li>
+            <li class="badge">Streamlit</li>
+            <li class="badge">React</li>
+            <li class="badge">Node / Express</li>
+            <li class="badge">Docker</li>
+            <li class="badge">Railway</li>
+            <li class="badge">Git / GitHub</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
 
-    <main class="container">
-        
-        <section class="section">
-            <h2>Technical Skills</h2>
-            <div class="tech-grid">
-                <span class="badge">Python</span>
-                <span class="badge">SQL</span>
-                <span class="badge">Database Management (DBMS)</span>
-                <span class="badge">Data Pipelines (ETL)</span>
-                <span class="badge">Flask/FastAPI</span>
-                <span class="badge">Docker</span>
-                <span class="badge">Railway</span>
-            </div>
-        </section>
+  <!-- ─── Projects ──────────────────────────── -->
+  <section id="projects" class="section" aria-labelledby="projects-heading">
+    <div class="container">
+      <h2 id="projects-heading"><span class="sec-num">03</span> Featured Projects</h2>
+      <div class="projects-grid">
 
-        <section class="section">
-            <h2>Featured Projects</h2>
-            <div class="projects-grid">
-                <div class="card">
-                    <h3>Temp Card Tracker</h3>
-                    <p>A full-stack web app that replaces juggling multiple Google Sheets for tracking temporary room-access key cards. Features a one-way ETL pipeline that cleans a messy multi-tab roster, a reference-set classifier that resolves free-text cells (fuzzy staff-name matching, broken date formats, junk detection), and a data-quality report that flags bad entries before they cause billing errors. Built with React, Express, and Node's built-in SQLite.</p>
-                    <div class="card-links">
-                        <a href="https://github.com/Ayon0922/temp-card-tracker" target="_blank" class="btn">View Code</a>
-                    </div>
-                </div>
-                <div class="card">
-                    <h3>Workout Analytics Engine</h3>
-                    <p>A full-stack data pipeline that ingests fitness logs, handles ETL parsing, and renders dynamic performance metrics via an interactive web dashboard.</p>
-                    <div class="card-links">
-                        <a href="https://github.com/Ayon0922/workout-analytics-engine" target="_blank" class="btn">View Code</a>
-                    </div>
-                </div>
+        <article class="card" data-reveal>
+          <h3>Temp Card Tracker</h3>
+          <p>
+            A full-stack app that replaces juggling multiple Google Sheets for
+            temporary room-access key cards. A one-way ETL pipeline cleans a messy
+            multi-tab roster, a reference-set classifier resolves free-text cells
+            (fuzzy staff matching, broken date formats, junk detection), and a
+            data-quality report flags bad entries before they cause billing errors.
+          </p>
+          <ul class="tags" aria-label="Technologies">
+            <li>React</li><li>Express</li><li>SQLite</li><li>ETL</li><li>SheetJS</li>
+          </ul>
+          <div class="card-links">
+            <a class="btn btn-primary" href="https://github.com/Ayon0922/temp-card-tracker" target="_blank" rel="noopener">View Code ↗</a>
+          </div>
+        </article>
 
-                <div class="card">
-                    <h3>CMSC 461: Campus Parking DBMS</h3>
-                    <p>A full-lifecycle database management system designed to automate campus parking tracking. Implemented secure transaction locking to eliminate concurrent "Double-Booking" conflicts, using triggers and stored procedures to enforce data integrity.</p>
-                    <div class="card-links">
-                        <a href="https://github.com/Ayon0922/CMSC461-DBMS-" target="_blank" class="btn">View Code</a>
-                    </div>
-                </div>
+        <article class="card" data-reveal>
+          <h3>Workout Analytics &amp; Recommendation Engine</h3>
+          <p>
+            An end-to-end ETL pipeline processing 4,500+ rows of strength-training
+            data into a relational SQLite database — surfacing progression trends,
+            stall detection, and volume insights across 161 sessions via 7 interactive
+            Plotly dashboards. A Flask REST API on Railway serves a real-time engine
+            that prescribes weight/rep targets using Epley's e1RM and double-progression logic.
+          </p>
+          <ul class="tags" aria-label="Technologies">
+            <li>Python</li><li>Flask</li><li>SQLite</li><li>Plotly</li><li>ETL</li><li>Railway</li>
+          </ul>
+          <div class="card-links">
+            <a class="btn btn-primary" href="https://github.com/Ayon0922/workout-analytics-engine" target="_blank" rel="noopener">View Code ↗</a>
+            <a class="btn" href="https://web-production-4fe39.up.railway.app" target="_blank" rel="noopener">Live Demo ↗</a>
+          </div>
+        </article>
 
-            </div>
-        </section>
+        <article class="card" data-reveal>
+          <h3>UMBC Parking Management System</h3>
+          <p>
+            A full-lifecycle relational database that automates campus parking
+            logistics, simulating real-time ingestion from lot sensors to track
+            space availability. Eliminated 100% of concurrent-booking conflicts with
+            pessimistic transaction locking to guarantee data isolation and integrity.
+          </p>
+          <ul class="tags" aria-label="Technologies">
+            <li>SQL</li><li>DBMS</li><li>Transaction Locking</li><li>Concurrency</li>
+          </ul>
+          <div class="card-links">
+            <a class="btn btn-primary" href="https://github.com/Ayon0922/CMSC461-DBMS-" target="_blank" rel="noopener">View Code ↗</a>
+          </div>
+        </article>
 
-    </main>
+      </div>
+    </div>
+  </section>
 
-    <footer>
-        <p>&copy; 2026 Ayon. Built with HTML & CSS.</p>
-    </footer>
+  <!-- ─── Experience ────────────────────────── -->
+  <section id="experience" class="section" aria-labelledby="experience-heading">
+    <div class="container">
+      <h2 id="experience-heading"><span class="sec-num">04</span> Experience</h2>
+      <div class="timeline">
 
+        <article class="xp" data-reveal>
+          <div class="xp-head">
+            <h3>Summer Conference Assistant</h3>
+            <span class="xp-org">Events &amp; Conferences, UMBC</span>
+          </div>
+          <p class="xp-meta">May 2026 – Aug 2026 · Baltimore, MD</p>
+          <ul class="xp-points">
+            <li>Built an internal temp-card tracking web app (React / Express / SQLite) that replaced multiple shared spreadsheets and flags roster data errors before they affect billing.</li>
+            <li>Secured campus building integrity by auditing administrative database logs for high-volume guest processing and electronic room-access programming.</li>
+            <li>Resolved 100% of operational logistics issues and guest emergency responses for 500+ summer conference guests by managing real-time facilities data.</li>
+            <li>Sustained a 99% hospitality satisfaction score through standardized, data-logged room inspections and guest-service compliance audits.</li>
+          </ul>
+        </article>
+
+        <article class="xp" data-reveal>
+          <div class="xp-head">
+            <h3>Co-Founder</h3>
+            <span class="xp-org">Boomerang BD</span>
+          </div>
+          <p class="xp-meta">Apr 2021 – Jan 2024 · Dhaka, Bangladesh</p>
+          <ul class="xp-points">
+            <li>Expanded e-commerce revenue by $3,000+ within the first 90 days by analyzing historical sales and inventory-turnover metrics to optimize pricing strategy.</li>
+            <li>Scaled a digital community to 20K+ followers by building an analytical tracking system for social-media engagement to refine demographic targeting.</li>
+            <li>Reduced order-fulfillment cycles by 15% by streamlining logistics pipelines and automating order-tracking data entry.</li>
+          </ul>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── Contact ───────────────────────────── -->
+  <section id="contact" class="section" aria-labelledby="contact-heading">
+    <div class="container">
+      <h2 id="contact-heading"><span class="sec-num">05</span> Get in touch</h2>
+      <div class="prose" data-reveal>
+        <p>I'm open to internships and collaboration in data engineering and analytics. The fastest way to reach me:</p>
+        <div class="hero-cta">
+          <a class="btn btn-primary" href="mailto:ayonr1@umbc.edu">Email me</a>
+          <a class="btn" href="https://github.com/Ayon0922" target="_blank" rel="noopener">GitHub ↗</a>
+          <a class="btn" href="https://www.linkedin.com/in/ayonrahman0922" target="_blank" rel="noopener">LinkedIn ↗</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <p>© <span id="year">2026</span> Ayon Rahman · Built with HTML, CSS &amp; a little JavaScript.</p>
+  </div>
+</footer>
+
+<script>
+  // current year
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  // highlight the nav link for the section in view
+  (function () {
+    const links = [...document.querySelectorAll('.nav-links a')];
+    const byId = new Map(links.map(a => [a.getAttribute('href').slice(1), a]));
+    const obs = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          links.forEach(l => l.removeAttribute('aria-current'));
+          const a = byId.get(e.target.id);
+          if (a) a.setAttribute('aria-current', 'true');
+        }
+      });
+    }, { rootMargin: '-45% 0px -50% 0px' });
+    document.querySelectorAll('main section[id]').forEach(s => obs.observe(s));
+  })();
+
+  // gentle reveal-on-scroll (skipped when the user prefers reduced motion)
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const rev = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) { e.target.classList.add('in'); rev.unobserve(e.target); }
+      });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('[data-reveal]').forEach(el => rev.observe(el));
+  }
+</script>
 </body>
 </html>
