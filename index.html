@@ -176,16 +176,18 @@
         <article class="card" data-reveal>
           <h3>UMBC Parking Management System</h3>
           <p>
-            A full-lifecycle relational database that automates campus parking
-            logistics, simulating real-time ingestion from lot sensors to track
-            space availability. Eliminated 100% of concurrent-booking conflicts with
-            pessimistic transaction locking to guarantee data isolation and integrity.
+            A production-hardened relational database that automates campus parking
+            operations — from real-time sensor ingestion and permit enforcement to
+            automated citation billing. Eliminates 100% of double-booking conflicts
+            under concurrent load using per-spot advisory locks, and ships as a
+            one-command Docker stack (PostgreSQL + Streamlit + pgAdmin) that
+            auto-loads its schema and seed data on boot.
           </p>
           <ul class="tags" aria-label="Technologies">
-            <li>SQL</li><li>DBMS</li><li>Transaction Locking</li><li>Concurrency</li>
+            <li>PostgreSQL</li><li>PL/pgSQL</li><li>Streamlit</li><li>Docker</li><li>Concurrency</li><li>Python</li>
           </ul>
           <div class="card-links">
-            <a class="btn btn-primary" href="https://github.com/Ayon0922/CMSC461-DBMS-" target="_blank" rel="noopener">View Code ↗</a>
+            <a class="btn btn-primary" href="https://github.com/Ayon0922/umbc-parking-system" target="_blank" rel="noopener">View Code ↗</a>
           </div>
         </article>
 
