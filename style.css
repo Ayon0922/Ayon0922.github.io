@@ -92,6 +92,18 @@ a:hover { text-decoration: underline; }
 
 /* ─── hero ───────────────────────────────────── */
 .hero { padding: clamp(56px, 12vw, 120px) 0 clamp(40px, 8vw, 72px); }
+.hero-inner { display: flex; align-items: center; gap: clamp(24px, 5vw, 48px); }
+.hero-avatar { flex: 0 0 auto; }
+.hero-avatar img {
+    width: clamp(120px, 18vw, 168px); height: clamp(120px, 18vw, 168px);
+    border-radius: 50%; object-fit: cover; display: block;
+    border: 2px solid var(--border-2);
+    box-shadow: 0 0 0 6px var(--accent-soft), var(--shadow);
+}
+.hero-copy { min-width: 0; }
+@media (max-width: 640px) {
+    .hero-inner { flex-direction: column; align-items: flex-start; }
+}
 .eyebrow {
     font-family: var(--mono); font-size: .82rem; letter-spacing: .12em;
     text-transform: uppercase; color: var(--accent); margin: 0 0 14px;
@@ -163,6 +175,10 @@ h2 {
 .card:hover::before { opacity: 1; }
 .card h3 { margin: 0 0 10px; color: var(--accent); font-size: 1.2rem; }
 .card p { color: var(--text-muted); font-size: .96rem; margin: 0 0 18px; }
+.card p.impact {
+    color: var(--text); font-weight: 600; font-size: .95rem; margin: 0 0 14px;
+    padding-left: 12px; border-left: 3px solid var(--good);
+}
 
 .tags { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 20px; padding: 0; }
 .tags li {

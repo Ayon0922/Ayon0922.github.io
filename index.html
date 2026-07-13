@@ -44,7 +44,13 @@
 <main id="main">
   <!-- ─── Hero ──────────────────────────────── -->
   <section id="top" class="hero" aria-labelledby="hero-heading">
-    <div class="container">
+    <div class="container hero-inner">
+      <div class="hero-avatar" data-reveal>
+        <img src="assets/profile.jpg" alt="Ayon Rahman"
+             width="160" height="160" loading="eager"
+             onerror="this.closest('.hero-avatar').style.display='none'" />
+      </div>
+      <div class="hero-copy">
       <p class="eyebrow" data-reveal>Data Engineering &amp; Analytics</p>
       <h1 id="hero-heading" data-reveal>Hi, I'm Ayon Rahman.</h1>
       <p class="lede" data-reveal>
@@ -60,6 +66,7 @@
         <a class="btn" href="Ayon-Rahman-Resume.pdf" target="_blank" rel="noopener">Résumé</a>
       </div>
       <p class="hero-meta" data-reveal>📍 Baltimore, MD &nbsp;·&nbsp; Open to data engineering / analytics internships</p>
+      </div><!-- /hero-copy -->
     </div>
   </section>
 
@@ -140,6 +147,7 @@
 
         <article class="card" data-reveal>
           <h3>Temp Card Tracker</h3>
+          <p class="impact">Catches bad roster data before it can cause a billing error.</p>
           <p>
             A full-stack app that replaces juggling multiple Google Sheets for
             temporary room-access key cards. A one-way ETL pipeline cleans a messy
@@ -157,6 +165,7 @@
 
         <article class="card" data-reveal>
           <h3>Workout Analytics &amp; Recommendation Engine</h3>
+          <p class="impact">4,500+ rows of raw data → progression insights and real-time weight/rep targets.</p>
           <p>
             An end-to-end ETL pipeline processing 4,500+ rows of strength-training
             data into a relational SQLite database — surfacing progression trends,
@@ -175,6 +184,7 @@
 
         <article class="card" data-reveal>
           <h3>UMBC Parking Management System</h3>
+          <p class="impact">Eliminates 100% of double-booking conflicts under concurrent load.</p>
           <p>
             A production-hardened relational database that automates campus parking
             operations — from real-time sensor ingestion and permit enforcement to
