@@ -6,7 +6,7 @@
 <title>Ayon Rahman, data engineering and analytics</title>
 <meta name="description" content="Ayon Rahman is a computer science senior at UMBC who builds data pipelines, SQL databases and dashboards. Open to entry-level data roles from May 2027 and Summer 2027 internships.">
 <meta name="author" content="Ayon Rahman">
-<meta name="theme-color" content="#ffc526">
+<meta name="theme-color" content="#070a14">
 <link rel="canonical" href="https://ayon0922.github.io/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Ayon Rahman, data engineering and analytics">
@@ -16,12 +16,14 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23ffc526'/%3E%3Cpath d='M0 0h16v16H0zM16 16h16v16H16z'/%3E%3C/svg%3E">
-<link rel="preload" href="assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=4">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23101a36'/%3E%3Crect x='6' y='9' width='20' height='14' rx='3' fill='%235b9dff'/%3E%3Crect x='9' y='17' width='8' height='2.5' rx='1' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="preload" href="assets/fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css?v=5">
+<script>if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('motion');</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
+<div class="glow" aria-hidden="true"></div>
 
 <header class="bar">
   <div class="wrap">
@@ -37,150 +39,136 @@
 
 <main id="main">
 
-<section class="hero" id="top">
-  <div class="wrap">
-    <div class="intro">
-      <img class="face" src="assets/profile.jpg" alt="Ayon Rahman" width="96" height="96">
+<section class="hero" id="top" data-glow="#3d6fe0">
+  <div class="hero-stage">
+    <div class="wrap intro" id="intro">
+      <p class="who"><img src="assets/profile.jpg" alt="" width="56" height="56"><span><b>Ayon Rahman</b><br>Computer science senior, UMBC</span></p>
       <h1>I build data pipelines that catch bad records.</h1>
-      <p class="lede">I'm Ayon Rahman, a computer science senior at UMBC in Baltimore. I work in Python and SQL, from raw file to finished dashboard.</p>
-      <p>I'm looking for a full-time data analyst or data engineer role starting after May 2027, or a Summer 2027 internship.</p>
+      <p class="lede">I work in Python and SQL, from raw file to finished dashboard. I'm looking for a full-time data analyst or data engineer role starting after May 2027, or a Summer 2027 internship.</p>
       <p class="actions">
         <a class="btn solid" href="Ayon-Rahman-Resume.pdf" target="_blank" rel="noopener">View resume</a>
-        <a class="btn" href="mailto:ayonr1@umbc.edu">Email me</a>
-        <a class="link" href="https://github.com/Ayon0922" target="_blank" rel="noopener">GitHub</a>
-        <a class="link" href="https://www.linkedin.com/in/ayonrahman0922" target="_blank" rel="noopener">LinkedIn</a>
+        <a class="btn" href="#sorter">Try my sorter</a>
       </p>
     </div>
-
-    <div class="sorter" id="sorter" role="region" aria-labelledby="sorter-title">
-      <h2 id="sorter-title">Sort a messy spreadsheet cell</h2>
-      <p>At my summer job, staff typed names, dates and card numbers into the same columns. This is the code I wrote to tell them apart. Try to fool it.</p>
-      <form id="sort-form">
-        <label class="vh" for="cell">Cell contents</label>
-        <input id="cell" type="text" maxlength="48" autocomplete="off" spellcheck="false" placeholder="Try 6/31 or Jordan">
-        <button class="btn solid" type="submit">Sort it</button>
-      </form>
-      <div class="bins" id="bins">
-        <section data-bin="card"><h3>Cards</h3><ul></ul></section>
-        <section data-bin="date"><h3>Dates</h3><ul></ul></section>
-        <section data-bin="staff"><h3>Staff</h3><ul></ul></section>
-        <section data-bin="flag"><h3>Needs a person</h3><ul></ul></section>
-      </div>
-      <p class="vh" id="sort-status" role="status"></p>
-      <noscript><p>The sorter needs JavaScript. The code is in the <a href="https://github.com/Ayon0922/temp-card-tracker">card tracker repository</a>.</p></noscript>
-      <p class="fine">All names and card numbers here are made up.</p>
-    </div>
+    <h2 class="pick" id="pick">Pick a project, or keep scrolling.</h2>
+    <nav class="deck" id="deck" aria-label="Project cards">
+      <a class="kc" href="#card-tracker" style="--c:#5b9dff"><b>Temp card tracker</b><svg viewBox="0 0 100 80" aria-hidden="true" fill="currentColor"><rect x="8" y="10" width="34" height="10" rx="3"/><rect x="52" y="22" width="40" height="10" rx="3" opacity=".5"/><rect x="18" y="36" width="44" height="10" rx="3" opacity=".7"/><rect x="60" y="50" width="30" height="10" rx="3"/><rect x="10" y="60" width="36" height="10" rx="3" opacity=".4"/></svg><span>React, Express, SQLite</span></a>
+      <a class="kc" href="#basic-needs" style="--c:#2fd3b5"><b>Basic needs dashboard</b><svg viewBox="0 0 100 80" aria-hidden="true" fill="currentColor"><circle cx="8.0" cy="10.0" r="2.6" opacity="1"/><circle cx="17.4" cy="10.0" r="2.6" opacity="1"/><circle cx="26.8" cy="10.0" r="2.6" opacity="1"/><circle cx="36.2" cy="10.0" r="2.6" opacity="1"/><circle cx="45.6" cy="10.0" r="2.6" opacity="1"/><circle cx="55.0" cy="10.0" r="2.6" opacity="1"/><circle cx="64.4" cy="10.0" r="2.6" opacity="1"/><circle cx="73.8" cy="10.0" r="2.6" opacity="1"/><circle cx="83.2" cy="10.0" r="2.6" opacity="1"/><circle cx="92.6" cy="10.0" r="2.6" opacity="1"/><circle cx="8.0" cy="19.4" r="2.6" opacity="1"/><circle cx="17.4" cy="19.4" r="2.6" opacity="1"/><circle cx="26.8" cy="19.4" r="2.6" opacity="1"/><circle cx="36.2" cy="19.4" r="2.6" opacity="1"/><circle cx="45.6" cy="19.4" r="2.6" opacity="1"/><circle cx="55.0" cy="19.4" r="2.6" opacity="1"/><circle cx="64.4" cy="19.4" r="2.6" opacity="1"/><circle cx="73.8" cy="19.4" r="2.6" opacity="1"/><circle cx="83.2" cy="19.4" r="2.6" opacity="1"/><circle cx="92.6" cy="19.4" r="2.6" opacity="1"/><circle cx="8.0" cy="28.8" r="2.6" opacity="1"/><circle cx="17.4" cy="28.8" r="2.6" opacity="1"/><circle cx="26.8" cy="28.8" r="2.6" opacity="1"/><circle cx="36.2" cy="28.8" r="2.6" opacity="1"/><circle cx="45.6" cy="28.8" r="2.6" opacity="1"/><circle cx="55.0" cy="28.8" r="2.6" opacity="1"/><circle cx="64.4" cy="28.8" r="2.6" opacity="1"/><circle cx="73.8" cy="28.8" r="2.6" opacity="1"/><circle cx="83.2" cy="28.8" r="2.6" opacity="1"/><circle cx="92.6" cy="28.8" r="2.6" opacity="1"/><circle cx="8.0" cy="38.2" r="2.6" opacity="1"/><circle cx="17.4" cy="38.2" r="2.6" opacity="1"/><circle cx="26.8" cy="38.2" r="2.6" opacity="1"/><circle cx="36.2" cy="38.2" r="2.6" opacity="1"/><circle cx="45.6" cy="38.2" r="2.6" opacity="1"/><circle cx="55.0" cy="38.2" r="2.6" opacity="1"/><circle cx="64.4" cy="38.2" r="2.6" opacity="1"/><circle cx="73.8" cy="38.2" r="2.6" opacity="1"/><circle cx="83.2" cy="38.2" r="2.6" opacity="1"/><circle cx="92.6" cy="38.2" r="2.6" opacity="1"/><circle cx="8.0" cy="47.6" r="2.6" opacity="1"/><circle cx="17.4" cy="47.6" r="2.6" opacity="1"/><circle cx="26.8" cy="47.6" r="2.6" opacity="0.25"/><circle cx="36.2" cy="47.6" r="2.6" opacity="0.25"/><circle cx="45.6" cy="47.6" r="2.6" opacity="0.25"/><circle cx="55.0" cy="47.6" r="2.6" opacity="0.25"/><circle cx="64.4" cy="47.6" r="2.6" opacity="0.25"/><circle cx="73.8" cy="47.6" r="2.6" opacity="0.25"/><circle cx="83.2" cy="47.6" r="2.6" opacity="0.25"/><circle cx="92.6" cy="47.6" r="2.6" opacity="0.25"/><circle cx="8.0" cy="57.0" r="2.6" opacity="0.25"/><circle cx="17.4" cy="57.0" r="2.6" opacity="0.25"/><circle cx="26.8" cy="57.0" r="2.6" opacity="0.25"/><circle cx="36.2" cy="57.0" r="2.6" opacity="0.25"/><circle cx="45.6" cy="57.0" r="2.6" opacity="0.25"/><circle cx="55.0" cy="57.0" r="2.6" opacity="0.25"/><circle cx="64.4" cy="57.0" r="2.6" opacity="0.25"/><circle cx="73.8" cy="57.0" r="2.6" opacity="0.25"/><circle cx="83.2" cy="57.0" r="2.6" opacity="0.25"/><circle cx="92.6" cy="57.0" r="2.6" opacity="0.25"/><circle cx="8.0" cy="66.4" r="2.6" opacity="0.25"/><circle cx="17.4" cy="66.4" r="2.6" opacity="0.25"/><circle cx="26.8" cy="66.4" r="2.6" opacity="0.25"/><circle cx="36.2" cy="66.4" r="2.6" opacity="0.25"/><circle cx="45.6" cy="66.4" r="2.6" opacity="0.25"/><circle cx="55.0" cy="66.4" r="2.6" opacity="0.25"/><circle cx="64.4" cy="66.4" r="2.6" opacity="0.25"/><circle cx="73.8" cy="66.4" r="2.6" opacity="0.25"/><circle cx="83.2" cy="66.4" r="2.6" opacity="0.25"/><circle cx="92.6" cy="66.4" r="2.6" opacity="0.25"/></svg><span>Python, Flask, PostgreSQL</span></a>
+      <a class="kc" href="#parking" style="--c:#ffb84d"><b>UMBC parking system</b><svg viewBox="0 0 100 80" aria-hidden="true" fill="currentColor"><path d="M10 8v44M37 8v44M64 8v44M91 8v44" stroke="currentColor" stroke-width="2.5" fill="none"/><rect x="42" y="18" width="17" height="32" rx="6"/><rect x="15" y="14" width="17" height="32" rx="6" opacity=".3"/><rect x="69" y="14" width="17" height="32" rx="6" opacity=".3"/></svg><span>PostgreSQL, PL/pgSQL, Docker</span></a>
+      <a class="kc" href="#workout" style="--c:#ff7a6b"><b>Workout analytics</b><svg viewBox="0 0 100 80" aria-hidden="true" fill="currentColor"><path d="M6 62 20 50l12 6 14-22 12 8 14-26 20 8" stroke="currentColor" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="72" cy="16" r="5.5"/></svg><span>Python, Pandas, Plotly</span></a>
+      <a class="kc" href="#moneymate" style="--c:#45c4ff"><b>MoneyMate</b><svg viewBox="0 0 100 80" aria-hidden="true" fill="currentColor"><rect x="10" y="44" width="12" height="26" rx="3" opacity=".5"/><rect x="28" y="30" width="12" height="40" rx="3" opacity=".7"/><rect x="46" y="10" width="12" height="60" rx="3"/><rect x="64" y="26" width="12" height="44" rx="3" opacity=".7"/><rect x="82" y="38" width="12" height="32" rx="3" opacity=".5"/></svg><span>Python, JavaScript</span></a>
+    </nav>
   </div>
 </section>
 
-<section class="projects" id="projects">
+<div class="projects" id="projects">
+
+<section class="scene" id="card-tracker" style="--c:#5b9dff" data-glow="#2f6be0">
+  <div class="text">
+    <h2>Temp card tracker</h2>
+    <p class="point">Room cards kept going missing, and the spreadsheet couldn't say where they were.</p>
+    <p>At my summer job I prototyped a replacement on my own initiative, my supervisor approved it, and we put it into use. It reads a 20-tab Excel roster of more than 1,300 rows, sorts every cell, and lists what it can't trust. It flagged over 100 problems.</p>
+    <p class="stack">React, Express, SQLite, SheetJS</p>
+    <p class="actions"><a class="btn" href="https://github.com/Ayon0922/temp-card-tracker" target="_blank" rel="noopener">View code</a><button class="btn" type="button" data-shot="assets/card-tracker-issues.webp" data-alt="Data Issues report listing errors and warnings found in a demo roster, such as unknown cards and missing dates">See the app</button></p>
+  </div>
+  <div class="track"><div class="stage">
+    <div class="bins heap" id="heap" role="img" aria-label="Messy spreadsheet cells sorting themselves into cards, dates, staff and needs a person"></div>
+  </div></div>
+</section>
+
+<section class="try" id="sorter" aria-labelledby="sorter-title" data-glow="#2f6be0">
   <div class="wrap">
-    <h2>Projects</h2>
-
-    <article class="project" id="card-tracker">
-      <div class="text">
-        <h3>Temp card tracker</h3>
-        <p class="point">Two conferences in, temporary room cards were going missing or never getting logged. I built the replacement for the spreadsheets.</p>
-        <p>I prototyped it on my own initiative, my supervisor approved it, and we put it into use. The importer reads a 20-tab Excel roster of more than 1,300 rows, sorts every cell, and lists what it can't trust. It flagged over 100 problems, including missing dates, unknown cards and duplicate assignments.</p>
-        <p class="stack">React, Express, SQLite, SheetJS</p>
-        <p class="actions"><a class="btn" href="https://github.com/Ayon0922/temp-card-tracker" target="_blank" rel="noopener">View code</a></p>
-      </div>
-      <figure class="shots">
-        <button class="zoom" type="button"><img src="assets/card-tracker-issues.webp" width="1600" height="1147" loading="lazy" alt="Data Issues report listing errors and warnings found in the roster, such as unknown cards and missing dates"></button>
-        <figcaption>The Data Issues report, with demo data. Select the image to enlarge it.</figcaption>
-      </figure>
-    </article>
-
-    <article class="project dark" id="basic-needs">
-      <div class="text">
-        <h3>Basic needs impact dashboard</h3>
-        <p class="point">UMBC's Dean of Students needed to see who campus support services reach, without exposing any student.</p>
-        <p>I led backend and data engineering on a three-person Scrum team. Staff upload CSV or Excel files, and the backend checks each one against a template, reports errors row by row, and rejects personal information before anything is saved. Students appear only as keyed pseudonyms, and any count under 10 is hidden.</p>
-        <p class="stack">Python, Flask, SQLAlchemy, PostgreSQL, React</p>
-        <p class="fine">Client project with private code, built and tested on synthetic data. 155 automated tests pass.</p>
-      </div>
-      <div class="facts">
-        <h4>Time to validate and save a 10,000-row file</h4>
-        <div class="race">
-          <p><span>Measured</span><b>8.1 s</b></p><div class="track"><i style="width:81%"></i></div>
-          <p><span>Target</span><b>10 s</b></p><div class="track target"><i style="width:100%"></i></div>
-        </div>
-        <h4>Questions it answers</h4>
-        <ul>
-          <li>How many different students did we reach?</li>
-          <li>Which groups are under-served?</li>
-          <li>Who keeps coming back?</li>
-          <li>Are we reaching the students we meant to?</li>
-        </ul>
-      </div>
-    </article>
-
-    <article class="project" id="parking">
-      <div class="text">
-        <h3>UMBC parking system</h3>
-        <p class="point">Two drivers can't book the same spot, even when both requests land at the same moment.</p>
-        <p>A 13-table PostgreSQL database for sensor data, permits, reservations and citations. A trigger locks each spot while it checks for an overlap, so simultaneous bookings wait their turn. The database and its Streamlit console start with one Docker command.</p>
-        <p class="stack">PostgreSQL, PL/pgSQL, Docker, Streamlit</p>
-        <p class="actions"><a class="btn" href="https://umbc-psapp.streamlit.app" target="_blank" rel="noopener">Open demo</a><a class="btn" href="https://github.com/Ayon0922/umbc-parking-system" target="_blank" rel="noopener">View code</a></p>
-        <p class="fine">Demo password: admin. If the demo is asleep, wake it with the button on its page.</p>
-      </div>
-      <figure class="code">
-<pre tabindex="0" aria-label="SQL from the double-booking trigger"><code>PERFORM pg_advisory_xact_lock(NEW.spot_id);
-
-IF EXISTS (
-    SELECT 1 FROM Reservations
-    WHERE spot_id = NEW.spot_id
-      AND status  = 'Confirmed'
-      AND res_id  &lt;&gt; COALESCE(NEW.res_id, -1)
-      AND NEW.start_time &lt; end_time
-      AND NEW.end_time   &gt; start_time
-) THEN
-    RAISE EXCEPTION
-      'Double-booking rejected: spot % is
-       already reserved for that window.',
-      NEW.spot_id;
-END IF;</code></pre>
-        <figcaption>From the trigger that runs before every reservation is saved.</figcaption>
-      </figure>
-    </article>
-
-    <article class="project" id="workout">
-      <div class="text">
-        <h3>Workout analytics engine</h3>
-        <p class="point">I had over a year of gym logs and no idea what to lift next.</p>
-        <p>The pipeline cleans more than 4,500 raw rows into SQLite and feeds 7 Plotly dashboards covering 152 gym days. A Flask API then recommends the next weight and reps, using estimated one-rep max and double progression.</p>
-        <p class="stack">Python, Pandas, Flask, SQLite, Plotly</p>
-        <p class="actions"><a class="btn" href="workout-dashboard.html" target="_blank" rel="noopener">Open dashboard</a><a class="btn" href="https://github.com/Ayon0922/workout-analytics-engine" target="_blank" rel="noopener">View code</a></p>
-      </div>
-      <figure class="chart">
-        <div class="chart-head">
-          <h4 id="chart-title">Estimated one-rep max, in pounds</h4>
-          <label>Exercise <select id="exercise"></select></label>
-        </div>
-        <div class="plot" id="plot"></div>
-        <figcaption id="chart-note"></figcaption>
-        <details><summary>Show as a table</summary><div class="scroll"><table><thead><tr><th>Date</th><th>Best set</th><th>Estimated max</th></tr></thead><tbody id="chart-rows"></tbody></table></div></details>
-      </figure>
-    </article>
-
-    <article class="project" id="moneymate">
-      <div class="text">
-        <h3>MoneyMate</h3>
-        <p class="point">A budget app that starts from real bank exports, so nobody has to type in a year of spending.</p>
-        <p>A Python pipeline parses and categorizes about 1,500 transactions, spots subscriptions and reconciles the running balance. The app also estimates Maryland payroll tax for nonresident filers, checked to the cent against real pay stubs. It runs in the browser.</p>
-        <p class="stack">Python, JavaScript, GitHub Pages</p>
-        <p class="actions"><a class="btn" href="https://ayon0922.github.io/moneymate/" target="_blank" rel="noopener">Open app</a><a class="btn" href="https://github.com/Ayon0922/moneymate" target="_blank" rel="noopener">View code</a></p>
-      </div>
-      <figure class="shots phones">
-        <button class="zoom" type="button"><img src="assets/moneymate-dashboard.webp" width="640" height="1235" loading="lazy" alt="MoneyMate home screen with balance, monthly spending and suggestions"></button>
-        <button class="zoom" type="button"><img src="assets/moneymate-analytics.webp" width="640" height="1235" loading="lazy" alt="MoneyMate analytics screen with a six-month spending chart and category totals"></button>
-        <figcaption>Home and analytics screens, with demo data.</figcaption>
-      </figure>
-    </article>
+    <h2 id="sorter-title">Now try to fool it.</h2>
+    <p>This runs the same matching code as the app. Type what a rushed desk worker might put in a cell.</p>
+    <form id="sort-form">
+      <label class="vh" for="cell">Cell contents</label>
+      <input id="cell" type="text" maxlength="48" autocomplete="off" spellcheck="false" placeholder="6/31 or Jordan">
+      <button class="btn solid" type="submit">Sort it</button>
+    </form>
+    <p class="hints" id="hints">Or tap one: <button type="button">Reslife 91001</button> <button type="button">June 19</button> <button type="button">2/30/2026</button> <button type="button">Ravi</button></p>
+    <div class="bins" id="bins">
+      <section data-bin="card"><h3>Cards</h3><ul></ul></section>
+      <section data-bin="date"><h3>Dates</h3><ul></ul></section>
+      <section data-bin="staff"><h3>Staff</h3><ul></ul></section>
+      <section data-bin="flag"><h3>Needs a person</h3><ul></ul></section>
+    </div>
+    <p class="vh" id="sort-status" role="status"></p>
+    <noscript><p>The sorter needs JavaScript. The code is in the card tracker repository.</p></noscript>
+    <p class="fine">All names and card numbers here are made up.</p>
   </div>
 </section>
 
-<section class="experience" id="experience">
+<section class="scene flip" id="basic-needs" style="--c:#2fd3b5" data-glow="#12806d">
+  <div class="text">
+    <h2>Basic needs impact dashboard</h2>
+    <p class="point">UMBC's Dean of Students needed to see who campus support reaches, without exposing any student.</p>
+    <p>I led backend and data engineering on a three-person Scrum team. Every upload is checked against a template, errors are reported row by row, and personal information is rejected before anything is saved. Students appear only as keyed pseudonyms.</p>
+    <p class="stack">Python, Flask, SQLAlchemy, PostgreSQL, React</p>
+    <p class="fine">Client project with private code, built and tested on synthetic data. 155 automated tests pass.</p>
+  </div>
+  <div class="track"><div class="stage">
+    <div class="rows">
+      <div class="read"><p><b id="rows-n">10,000</b> rows checked and saved</p><p><b id="rows-t">8.1 s</b> of a 10 s target</p></div>
+      <div class="meter"><i id="rows-bar"></i></div>
+      <canvas id="dots" role="img" aria-label="Ten thousand dots, one per row, light up as they are checked, then group into bars. A group under 10 is hidden."></canvas>
+      <p class="fine">Each dot is one row. The groups are an example of how small counts get hidden.</p>
+    </div>
+  </div></div>
+</section>
+
+<section class="scene" id="parking" style="--c:#ffb84d" data-glow="#8a5a12">
+  <div class="text">
+    <h2>UMBC parking system</h2>
+    <p class="point">Two drivers can't book the same spot, even when both requests land at the same moment.</p>
+    <p>A 13-table PostgreSQL database for sensor data, permits, reservations and citations. A trigger locks each spot while it checks for an overlap, so simultaneous bookings wait their turn.</p>
+    <p class="stack">PostgreSQL, PL/pgSQL, Docker, Streamlit</p>
+    <p class="actions"><a class="btn" href="https://umbc-psapp.streamlit.app" target="_blank" rel="noopener">Open demo</a><a class="btn" href="https://github.com/Ayon0922/umbc-parking-system" target="_blank" rel="noopener">View code</a><button class="btn" type="button" id="show-sql">See the SQL</button></p>
+    <p class="fine">Demo password: admin. If the demo is asleep, wake it with the button on its page.</p>
+  </div>
+  <div class="track"><div class="stage">
+    <div class="lot">
+      <svg id="lot" viewBox="0 0 640 480" role="img" aria-label="Two cars head for the same empty parking spot. One parks and the other is turned away."></svg>
+      <p class="says" id="says"></p>
+    </div>
+  </div></div>
+</section>
+
+<section class="scene flip" id="workout" style="--c:#ff7a6b" data-glow="#9c3428">
+  <div class="text">
+    <h2>Workout analytics engine</h2>
+    <p class="point">I had over a year of gym logs and no idea what to lift next.</p>
+    <p>The pipeline cleans more than 4,500 raw rows into SQLite and feeds 7 Plotly charts covering 152 gym days. A Flask API then recommends the next weight and reps from my estimated one-rep max.</p>
+    <p class="stack">Python, Pandas, Flask, SQLite, Plotly</p>
+    <p class="actions"><a class="btn" href="workout-dashboard.html" target="_blank" rel="noopener">Open dashboard</a><a class="btn" href="https://github.com/Ayon0922/workout-analytics-engine" target="_blank" rel="noopener">View code</a></p>
+  </div>
+  <div class="track"><div class="stage">
+    <figure class="chart">
+      <div class="chart-head">
+        <h3 id="chart-title">Estimated one-rep max, in pounds</h3>
+        <label>Exercise <select id="exercise"></select></label>
+      </div>
+      <div class="plot" id="plot"></div>
+      <figcaption id="chart-note" class="fine"></figcaption>
+      <details><summary>Show as a table</summary><div class="scroll"><table><thead><tr><th>Date</th><th>Best set</th><th>Estimated max</th></tr></thead><tbody id="chart-rows"></tbody></table></div></details>
+    </figure>
+  </div></div>
+</section>
+
+<section class="scene" id="moneymate" style="--c:#45c4ff" data-glow="#1b6fa8">
+  <div class="text">
+    <h2>MoneyMate</h2>
+    <p class="point">A budget app that starts from real bank exports, so nobody has to type in a year of spending.</p>
+    <p>A Python pipeline parses and categorizes about 1,500 transactions, spots subscriptions and reconciles the running balance. It also estimates Maryland payroll tax for nonresident filers, checked to the cent against real pay stubs.</p>
+    <p class="stack">Python, JavaScript, GitHub Pages</p>
+    <p class="actions"><a class="btn" href="https://ayon0922.github.io/moneymate/" target="_blank" rel="noopener">Open app</a><a class="btn" href="https://github.com/Ayon0922/moneymate" target="_blank" rel="noopener">View code</a></p>
+  </div>
+  <div class="track"><div class="stage">
+    <div class="phones" id="phones" role="img" aria-label="MoneyMate home and analytics screens with demo data, lifting apart into layers"></div>
+  </div></div>
+</section>
+</div>
+
+<section class="experience" id="experience" data-glow="#27407f">
   <div class="wrap">
     <h2>Experience</h2>
     <ol class="jobs">
@@ -213,7 +201,7 @@ END IF;</code></pre>
   </div>
 </section>
 
-<section class="skills" id="skills">
+<section class="skills" id="skills" data-glow="#27407f">
   <div class="wrap">
     <h2>Skills, and where I've used them</h2>
     <dl>
@@ -232,21 +220,42 @@ END IF;</code></pre>
   </div>
 </section>
 
-<section class="contact" id="contact">
+<section class="contact" id="contact" data-glow="#3d6fe0">
   <div class="wrap">
-    <h2>Hiring for a data role?</h2>
-    <p class="mail"><a href="mailto:ayonr1@umbc.edu">ayonr1@umbc.edu</a></p>
-    <p class="actions">
-      <button class="btn solid" id="copy" type="button">Copy email</button>
-      <a class="btn" href="Ayon-Rahman-Resume.pdf" target="_blank" rel="noopener">View resume</a>
-      <a class="link" href="https://www.linkedin.com/in/ayonrahman0922" target="_blank" rel="noopener">LinkedIn</a>
-      <a class="link" href="https://github.com/Ayon0922" target="_blank" rel="noopener">GitHub</a>
-    </p>
+    <div>
+      <h2>Hiring for a data role?</h2>
+      <p class="mail"><a href="mailto:ayonr1@umbc.edu">ayonr1@umbc.edu</a></p>
+      <p class="actions">
+        <button class="btn solid" id="copy" type="button">Copy email</button>
+        <a class="btn" href="Ayon-Rahman-Resume.pdf" target="_blank" rel="noopener">View resume</a>
+        <a class="btn" href="https://www.linkedin.com/in/ayonrahman0922" target="_blank" rel="noopener">LinkedIn</a>
+        <a class="btn" href="https://github.com/Ayon0922" target="_blank" rel="noopener">GitHub</a>
+      </p>
+    </div>
+    <div class="badge" id="badge"><img src="assets/profile.jpg" alt="Ayon Rahman" width="480" height="480" loading="lazy"><p><b>Ayon Rahman</b>Data engineering and analytics<br>Baltimore, Maryland</p></div>
   </div>
 </section>
 </main>
 
-<dialog id="viewer" aria-label="Enlarged screenshot"><button class="btn solid" type="button">Close</button><img alt=""></dialog>
+<dialog id="viewer" aria-label="App screenshot"><button class="btn solid" type="button">Close</button><img alt=""></dialog>
+<dialog id="sql" aria-label="Double-booking trigger"><button class="btn solid" type="button">Close</button>
+<p>From the trigger that runs before every reservation is saved:</p>
+<pre tabindex="0" aria-label="SQL from the double-booking trigger"><code>PERFORM pg_advisory_xact_lock(NEW.spot_id);
+
+IF EXISTS (
+    SELECT 1 FROM Reservations
+    WHERE spot_id = NEW.spot_id
+      AND status  = 'Confirmed'
+      AND res_id  &lt;&gt; COALESCE(NEW.res_id, -1)
+      AND NEW.start_time &lt; end_time
+      AND NEW.end_time   &gt; start_time
+) THEN
+    RAISE EXCEPTION
+      'Double-booking rejected: spot % is
+       already reserved for that window.',
+      NEW.spot_id;
+END IF;</code></pre>
+</dialog>
 
 <script src="assets/classify.js"></script>
 <script src="assets/workouts.js"></script>
