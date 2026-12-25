@@ -18,8 +18,9 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23101a36'/%3E%3Crect x='6' y='9' width='20' height='14' rx='3' fill='%235b9dff'/%3E%3Crect x='9' y='17' width='8' height='2.5' rx='1' fill='%23fff'/%3E%3C/svg%3E">
 <link rel="preload" href="assets/fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=5">
+<link rel="stylesheet" href="style.css?v=6">
 <script>if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('motion');</script>
+<noscript><style>.try .panel,.try .spend{display:none}</style></noscript>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -133,6 +134,34 @@
   </div></div>
 </section>
 
+<section class="try" id="book" style="--c:#ffb84d" aria-labelledby="book-title" data-glow="#8a5a12">
+  <div class="wrap">
+    <h2 id="book-title">Try to double-book it.</h2>
+    <p>Tap the grid or use the menus to pick a time. Your request goes through the same overlap rule as the database trigger.</p>
+    <div class="panel">
+      <div class="board" id="board" role="img"></div>
+      <form class="fields" id="book-form">
+        <label class="f">Spot <select id="b-spot"></select></label>
+        <label class="f">From <select id="b-from"></select></label>
+        <label class="f">To <select id="b-to"></select></label>
+        <button class="btn solid" type="submit">Book it</button>
+      </form>
+      <p class="verdict" id="b-says" role="status">Amber outline: the time you're asking for.</p>
+      <div class="race">
+        <div class="race-top">
+          <button class="btn" type="button" id="b-race">Send it twice at once</button>
+          <label class="switch"><input type="checkbox" id="b-lock" role="switch" checked> <span>Lock the spot while checking</span></label>
+          <button class="quiet" type="button" id="b-reset">Clear my bookings</button>
+        </div>
+        <div class="req"><b>Request A</b><div id="req-a"></div></div>
+        <div class="req"><b>Request B</b><div id="req-b"></div></div>
+      </div>
+    </div>
+    <noscript><p>This demo needs JavaScript. The trigger is in the parking repository.</p></noscript>
+    <p class="fine">Runs in your browser with made-up bookings. The full database is in the demo above.</p>
+  </div>
+</section>
+
 <section class="scene flip" id="workout" style="--c:#ff7a6b" data-glow="#9c3428">
   <div class="text">
     <h2>Workout analytics engine</h2>
@@ -154,6 +183,29 @@
   </div></div>
 </section>
 
+<section class="try" id="lift" style="--c:#ff7a6b" aria-labelledby="lift-title" data-glow="#9c3428">
+  <div class="wrap">
+    <h2 id="lift-title">What should you lift next?</h2>
+    <p>Enter your last set. The answer comes from the same three rules as my recommender.</p>
+    <div class="panel lift">
+      <form class="set" id="lift-form">
+        <label class="f">Lift <select id="l-name"></select></label>
+        <div class="f"><label for="l-w">Weight, in pounds</label><div class="step"><button type="button" data-for="l-w" data-by="-5" aria-label="5 pounds less">&minus;</button><input id="l-w" type="number" inputmode="decimal" min="45" max="600" step="2.5"><button type="button" data-for="l-w" data-by="5" aria-label="5 pounds more">+</button></div></div>
+        <div class="f"><label for="l-r">Reps</label><div class="step"><button type="button" data-for="l-r" data-by="-1" aria-label="1 rep fewer">&minus;</button><input id="l-r" type="number" inputmode="numeric" min="1" max="30" step="1"><button type="button" data-for="l-r" data-by="1" aria-label="1 rep more">+</button></div></div>
+        <div class="f"><label for="l-e">How hard was it?</label><input id="l-e" type="range" min="6" max="10" step="0.5" value="8"><output for="l-e" id="l-et"></output></div>
+        <button class="btn solid" type="submit">Do the next set</button>
+      </form>
+      <div class="next">
+        <div role="status"><p class="big" id="l-big"></p><p id="l-why"></p></div>
+        <svg id="bar" viewBox="0 0 640 176" role="img"></svg>
+        <div id="trail"></div>
+        <p class="fine">Each dot is a session. Height is the weight, the number is reps.</p>
+      </div>
+    </div>
+    <noscript><p>This demo needs JavaScript. The rules are in the workout repository.</p></noscript>
+  </div>
+</section>
+
 <section class="scene" id="moneymate" style="--c:#45c4ff" data-glow="#1b6fa8">
   <div class="text">
     <h2>MoneyMate</h2>
@@ -165,6 +217,28 @@
   <div class="track"><div class="stage">
     <div class="phones" id="phones" role="img" aria-label="MoneyMate home and analytics screens with demo data, lifting apart into layers"></div>
   </div></div>
+</section>
+
+<section class="try" id="spend" style="--c:#45c4ff" aria-labelledby="spend-title" data-glow="#1b6fa8">
+  <div class="wrap">
+    <h2 id="spend-title">Spend some pretend money.</h2>
+    <p>Banks export lines like these. Add one and watch the app name it, file it and redo the forecast.</p>
+    <div class="spend">
+      <div class="till">
+        <form class="fields" id="spend-form">
+          <label class="f grow">Bank line <input id="s-note" type="text" maxlength="40" autocomplete="off" spellcheck="false" placeholder="LYFT *RIDE 9PM" required></label>
+          <label class="f">Amount <input id="s-amt" type="number" inputmode="decimal" min="0.01" max="9999" step="0.01" placeholder="14.20" required></label>
+          <button class="btn solid" type="submit">Add it</button>
+        </form>
+        <div class="lines" id="s-lines" role="group" aria-label="Example bank lines"></div>
+        <div class="trace" id="s-trace" role="status"></div>
+        <p class="actions"><button class="btn" type="button" id="s-subs">Find the subscriptions</button><button class="quiet" type="button" id="s-reset">Start over</button></p>
+      </div>
+      <div class="app" id="app"></div>
+    </div>
+    <noscript><p>This demo needs JavaScript. The full app is linked above.</p></noscript>
+    <p class="fine">A small rebuild of the app's home screen, with its own categorizing, forecast and subscription code. The money is made up, and nothing you type leaves this page.</p>
+  </div>
 </section>
 </div>
 
@@ -259,6 +333,8 @@ END IF;</code></pre>
 
 <script src="assets/classify.js"></script>
 <script src="assets/workouts.js"></script>
+<script src="assets/rules.js"></script>
 <script src="script.js"></script>
+<script src="demos.js"></script>
 </body>
 </html>

@@ -274,7 +274,7 @@ if (motion) {
 /* ---------- Parking: two cars, one spot ---------- */
 {
   const svg = $('lot'), says = $('says');
-  const car = (id, body, glass, beams) => `<g id="${id}">${beams ? `<g class="beams"><path d="M52 -22 262 -66V-2L52 -11Z" fill="url(#beam)"/><path d="M52 22 262 66V2L52 11Z" fill="url(#beam)"/></g>` : ''}
+  const car = (id, body, glass, beams) => `<g${id && ` id="${id}"`}>${beams ? `<g class="beams"><path d="M52 -22 262 -66V-2L52 -11Z" fill="url(#beam)"/><path d="M52 22 262 66V2L52 11Z" fill="url(#beam)"/></g>` : ''}
     <rect x="-56" y="-29" width="112" height="58" rx="19" fill="${body}"/><rect x="-28" y="-23" width="58" height="46" rx="12" fill="${glass}"/><rect x="-18" y="-20" width="32" height="40" rx="7" fill="${body}"/>
     <rect class="tail" x="-56" y="-22" width="6" height="12" rx="2" fill="#a33"/><rect class="tail" x="-56" y="10" width="6" height="12" rx="2" fill="#a33"/>${beams ? '<rect x="50" y="-23" width="6" height="13" rx="2" fill="#fff6dc"/><rect x="50" y="10" width="6" height="13" rx="2" fill="#fff6dc"/>' : ''}</g>`;
   const parked = [[118, '#2b3654'], [219, '#363049'], [421, '#24404a'], [522, '#2f3852']];

@@ -8,7 +8,9 @@ Plain HTML, CSS and JavaScript, with no build step or outside requests. To run i
 |---|---|
 | `index.html`, `style.css` | The page |
 | `script.js` | Scroll scenes, cell sorter, workout chart, dialogs |
+| `demos.js` | Hands-on demos: book a parking spot, plan the next lift, spend in MoneyMate |
 | `assets/classify.js` | Cell classifier from [temp-card-tracker](https://github.com/Ayon0922/temp-card-tracker), with made-up staff and cards |
+| `assets/rules.js` | Rules behind those demos, taken from [umbc-parking-system](https://github.com/Ayon0922/umbc-parking-system), [workout-analytics-engine](https://github.com/Ayon0922/workout-analytics-engine) and [moneymate](https://github.com/Ayon0922/moneymate) |
 | `assets/workouts.js` | Best set per session, from [workout-analytics-engine](https://github.com/Ayon0922/workout-analytics-engine) |
 | `workout-dashboard.html` | Plotly dashboard copied from workout-analytics-engine |
 | `Ayon-Rahman-Resume.pdf` | Current resume |
