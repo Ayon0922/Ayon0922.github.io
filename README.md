@@ -10,6 +10,7 @@ Plain HTML, CSS and JavaScript, with no build step or outside requests. To run i
 | `script.js` | Cell sorter, workout chart, screenshot viewer |
 | `assets/classify.js` | Cell classifier from [temp-card-tracker](https://github.com/Ayon0922/temp-card-tracker), with made-up staff and cards |
 | `assets/workouts.js` | Best set per session, from [workout-analytics-engine](https://github.com/Ayon0922/workout-analytics-engine) |
+| `workout-dashboard.html` | Plotly dashboard copied from workout-analytics-engine |
 | `Ayon-Rahman-Resume.pdf` | Current resume |
 
 The typeface is Archivo, under the SIL Open Font License (`assets/fonts/archivo-LICENSE.txt`).
