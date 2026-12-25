@@ -1,54 +1,34 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Ayon Rahman — Data Engineering & Analytics</title>
-<meta name="description" content="Ayon Rahman — Computer Science student at UMBC focused on data engineering and analytics. Building reliable ETL pipelines, clean data models, and tools that turn messy data into something people can trust." />
-<meta name="author" content="Ayon Rahman" />
-<meta name="theme-color" content="#0d1117" />
-<link rel="canonical" href="https://ayon0922.github.io/" />
-
-<!-- Social preview -->
-<meta property="og:type" content="website" />
-<meta property="og:title" content="Ayon Rahman — Data Engineering & Analytics" />
-<meta property="og:description" content="CS student at UMBC building ETL pipelines, clean data models, and tools that turn messy data into something people can trust." />
-<meta property="og:url" content="https://ayon0922.github.io/" />
-<meta property="og:image" content="https://ayon0922.github.io/assets/og-image.png" />
-<meta property="og:image:width" content="1200" />
-<meta property="og:image:height" content="630" />
-<meta name="twitter:card" content="summary_large_image" />
-<meta name="twitter:image" content="https://ayon0922.github.io/assets/og-image.png" />
-
-<!-- Favicon: the AR mark -->
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2358a6ff'/%3E%3Ctext x='16' y='21.5' text-anchor='middle' font-family='Helvetica,Arial,sans-serif' font-weight='700' font-size='14' fill='%2304122b'%3EAR%3C/text%3E%3C/svg%3E" />
-
-<link rel="preload" href="assets/fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
-<link rel="preload" href="assets/fonts/ibm-plex-sans-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin />
-<link rel="stylesheet" href="style.css?v=3" />
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ayon Rahman, data engineering and analytics</title>
+<meta name="description" content="Ayon Rahman is a computer science senior at UMBC who builds data pipelines, SQL databases and dashboards. Open to entry-level data roles from May 2027 and Summer 2027 internships.">
+<meta name="author" content="Ayon Rahman">
+<meta name="theme-color" content="#ffc526">
+<link rel="canonical" href="https://ayon0922.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Ayon Rahman, data engineering and analytics">
+<meta property="og:description" content="Data pipelines, SQL databases and dashboards, with a live demo you can type into.">
+<meta property="og:url" content="https://ayon0922.github.io/">
+<meta property="og:image" content="https://ayon0922.github.io/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23ffc526'/%3E%3Cpath d='M0 0h16v16H0zM16 16h16v16H16z'/%3E%3C/svg%3E">
+<link rel="preload" href="assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css?v=4">
 </head>
 <body>
-<a class="skip-link" href="#main">Skip to content</a>
+<a class="skip" href="#main">Skip to content</a>
 
-<!-- Icon sprite (one stroke weight throughout) -->
-<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
-  <symbol id="i-out" viewBox="0 0 16 16"><path d="M5 11 11 5M6 5h5v5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
-  <symbol id="i-pin" viewBox="0 0 16 16"><path d="M8 14s4.5-4.1 4.5-7.5a4.5 4.5 0 0 0-9 0C3.5 9.9 8 14 8 14Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><circle cx="8" cy="6.5" r="1.6" fill="none" stroke="currentColor" stroke-width="1.5"/></symbol>
-  <symbol id="i-doc" viewBox="0 0 16 16"><path d="M9.5 2H4.5A1.5 1.5 0 0 0 3 3.5v9A1.5 1.5 0 0 0 4.5 14h7a1.5 1.5 0 0 0 1.5-1.5V5.5L9.5 2Zm0 0v3.5H13M5.5 8.5h5M5.5 11h3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
-  <symbol id="i-mail" viewBox="0 0 16 16"><rect x="2" y="3.5" width="12" height="9" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="m2.5 4.5 5.5 4 5.5-4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></symbol>
-</svg>
-
-<!-- ─── Top nav ─────────────────────────────── -->
-<header class="site-header">
-  <div class="container nav">
-    <a class="brand" href="#top" aria-label="Ayon Rahman — home">
-      <span class="brand-mark" aria-hidden="true">AR</span>
-      <span>Ayon Rahman</span>
-    </a>
-    <nav class="nav-links" aria-label="Primary">
+<header class="bar">
+  <div class="wrap">
+    <a class="name" href="#top">Ayon Rahman</a>
+    <nav aria-label="Main">
       <a href="#projects">Projects</a>
       <a href="#experience">Experience</a>
-      <a href="#about">About</a>
       <a href="#skills">Skills</a>
       <a href="#contact">Contact</a>
     </nav>
@@ -56,334 +36,220 @@
 </header>
 
 <main id="main">
-  <!-- ─── Hero ──────────────────────────────── -->
-  <section id="top" class="hero" aria-labelledby="hero-heading">
-    <div class="container hero-inner">
-      <div class="hero-avatar">
-        <img src="assets/profile.jpg" alt="Ayon Rahman"
-             width="160" height="160" loading="eager"
-             onerror="this.closest('.hero-avatar').style.display='none'" />
+
+<section class="hero" id="top">
+  <div class="wrap">
+    <div class="intro">
+      <img class="face" src="assets/profile.jpg" alt="Ayon Rahman" width="96" height="96">
+      <h1>I build data pipelines that catch bad records.</h1>
+      <p class="lede">I'm Ayon Rahman, a computer science senior at UMBC in Baltimore. I work in Python and SQL, from raw file to finished dashboard.</p>
+      <p>I'm looking for a full-time data analyst or data engineer role starting after May 2027, or a Summer 2027 internship.</p>
+      <p class="actions">
+        <a class="btn solid" href="Ayon-Rahman-Resume.pdf" target="_blank" rel="noopener">View resume</a>
+        <a class="btn" href="mailto:ayonr1@umbc.edu">Email me</a>
+        <a class="link" href="https://github.com/Ayon0922" target="_blank" rel="noopener">GitHub</a>
+        <a class="link" href="https://www.linkedin.com/in/ayonrahman0922" target="_blank" rel="noopener">LinkedIn</a>
+      </p>
+    </div>
+
+    <div class="sorter" id="sorter" role="region" aria-labelledby="sorter-title">
+      <h2 id="sorter-title">Sort a messy spreadsheet cell</h2>
+      <p>At my summer job, staff typed names, dates and card numbers into the same columns. This is the code I wrote to tell them apart. Try to fool it.</p>
+      <form id="sort-form">
+        <label class="vh" for="cell">Cell contents</label>
+        <input id="cell" type="text" maxlength="48" autocomplete="off" spellcheck="false" placeholder="Try 6/31 or Jordan">
+        <button class="btn solid" type="submit">Sort it</button>
+      </form>
+      <div class="bins" id="bins">
+        <section data-bin="card"><h3>Cards</h3><ul></ul></section>
+        <section data-bin="date"><h3>Dates</h3><ul></ul></section>
+        <section data-bin="staff"><h3>Staff</h3><ul></ul></section>
+        <section data-bin="flag"><h3>Needs a person</h3><ul></ul></section>
       </div>
-      <div class="hero-copy">
-        <h1 id="hero-heading">Hi, I'm Ayon Rahman.</h1>
-        <p class="role">Data Engineering &amp; Analytics</p>
-        <p class="lede">
-          Computer Science student at <strong>UMBC</strong>. I build reliable data
-          pipelines, clean relational models, and tools that turn messy real-world
-          data into something people can actually trust.
-        </p>
-        <div class="cta-row">
-          <a class="btn btn-primary" href="#projects">View projects</a>
-          <a class="btn" href="Ayon-Rahman-Resume.pdf" target="_blank" rel="noopener"><svg class="ico" width="16" height="16" aria-hidden="true"><use href="#i-doc"/></svg>Résumé</a>
-          <a class="btn" href="https://github.com/Ayon0922" target="_blank" rel="noopener">GitHub<svg class="ico" width="16" height="16" aria-hidden="true"><use href="#i-out"/></svg></a>
-          <a class="btn" href="https://www.linkedin.com/in/ayonrahman0922" target="_blank" rel="noopener">LinkedIn<svg class="ico" width="16" height="16" aria-hidden="true"><use href="#i-out"/></svg></a>
+      <p class="vh" id="sort-status" role="status"></p>
+      <noscript><p>The sorter needs JavaScript. The code is in the <a href="https://github.com/Ayon0922/temp-card-tracker">card tracker repository</a>.</p></noscript>
+      <p class="fine">All names and card numbers here are made up.</p>
+    </div>
+  </div>
+</section>
+
+<section class="projects" id="projects">
+  <div class="wrap">
+    <h2>Projects</h2>
+
+    <article class="project" id="card-tracker">
+      <div class="text">
+        <h3>Temp card tracker</h3>
+        <p class="point">Two conferences in, temporary room cards were going missing or never getting logged. I built the replacement for the spreadsheets.</p>
+        <p>I prototyped it on my own initiative, my supervisor approved it, and we put it into use. The importer reads a 20-tab Excel roster of more than 1,300 rows, sorts every cell, and lists what it can't trust. It flagged over 100 problems, including missing dates, unknown cards and duplicate assignments.</p>
+        <p class="stack">React, Express, SQLite, SheetJS</p>
+        <p class="actions"><a class="btn" href="https://github.com/Ayon0922/temp-card-tracker" target="_blank" rel="noopener">View code</a></p>
+      </div>
+      <figure class="shots">
+        <button class="zoom" type="button"><img src="assets/card-tracker-issues.webp" width="1600" height="1147" loading="lazy" alt="Data Issues report listing errors and warnings found in the roster, such as unknown cards and missing dates"></button>
+        <figcaption>The Data Issues report, with demo data. Select the image to enlarge it.</figcaption>
+      </figure>
+    </article>
+
+    <article class="project dark" id="basic-needs">
+      <div class="text">
+        <h3>Basic needs impact dashboard</h3>
+        <p class="point">UMBC's Dean of Students needed to see who campus support services reach, without exposing any student.</p>
+        <p>I led backend and data engineering on a three-person Scrum team. Staff upload CSV or Excel files, and the backend checks each one against a template, reports errors row by row, and rejects personal information before anything is saved. Students appear only as keyed pseudonyms, and any count under 10 is hidden.</p>
+        <p class="stack">Python, Flask, SQLAlchemy, PostgreSQL, React</p>
+        <p class="fine">Client project with private code, built and tested on synthetic data. 155 automated tests pass.</p>
+      </div>
+      <div class="facts">
+        <h4>Time to validate and save a 10,000-row file</h4>
+        <div class="race">
+          <p><span>Measured</span><b>8.1 s</b></p><div class="track"><i style="width:81%"></i></div>
+          <p><span>Target</span><b>10 s</b></p><div class="track target"><i style="width:100%"></i></div>
         </div>
-        <p class="hero-meta"><svg class="ico" width="16" height="16" aria-hidden="true"><use href="#i-pin"/></svg><span>Baltimore, MD</span><span class="sep" aria-hidden="true">·</span><span>Open to data engineering / analytics internships</span></p>
+        <h4>Questions it answers</h4>
+        <ul>
+          <li>How many different students did we reach?</li>
+          <li>Which groups are under-served?</li>
+          <li>Who keeps coming back?</li>
+          <li>Are we reaching the students we meant to?</li>
+        </ul>
       </div>
-    </div>
-  </section>
+    </article>
 
-  <!-- ─── Projects ──────────────────────────── -->
-  <section id="projects" class="section" aria-labelledby="projects-heading">
-    <div class="container">
-      <h2 id="projects-heading">Featured Projects</h2>
-      <div class="ledger">
-
-        <article class="entry">
-          <div class="entry-lead">
-            <h3>Basic Needs Impact Dashboard — UMBC Dean of Students</h3>
-            <p class="impact">A privacy-first analytics platform that shows how campus support services reach students. 155 automated tests passing.</p>
-            <p class="note">Team client project · code is private · built and tested on synthetic data</p>
-          </div>
-          <div class="entry-body">
-            <p>
-              Built for a real client, UMBC's Dean of Students Office, as backend and data
-              engineering lead on a three-person team (CMSC 447, Fall 2026). Support units
-              such as Retriever Essentials and Retriever CARE upload CSV/Excel service data.
-              The backend validates each file against a template, reports row-level errors,
-              and rejects personal information before anything is stored. Portfolio-wide
-              analytics answer four stakeholder questions: unique reach, under-served groups,
-              repeat visitors, and target-population reach. Students are tracked only by
-              HMAC-keyed pseudonyms, and counts under 10 are suppressed. A 10,000-row upload
-              validates and saves in 8.1 seconds, under a 10-second target.
-            </p>
-            <ul class="tags" aria-label="Technologies">
-              <li>Python</li><li>Flask</li><li>SQLAlchemy</li><li>PostgreSQL</li><li>React</li><li>Data Validation</li><li>Data Privacy</li><li>Jira / Scrum</li>
-            </ul>
-          </div>
-        </article>
-
-        <article class="entry">
-          <div class="entry-lead">
-            <h3>MoneyMate — Personal Finance App</h3>
-            <p class="impact">Turns ~1,500 raw bank transactions into a live budget — and matches real payroll tax to the penny.</p>
-            <div class="entry-links">
-              <a class="btn btn-primary btn-sm" href="https://ayon0922.github.io/moneymate/" target="_blank" rel="noopener">Live Demo<svg class="ico" width="16" height="16" aria-hidden="true"><use href="#i-out"/></svg></a>
-              <a class="btn btn-sm" href="https://github.com/Ayon0922/moneymate" target="_blank" rel="noopener">View Code<svg class="ico" width="16" height="16" aria-hidden="true"><use href="#i-out"/></svg></a>
-            </div>
-          </div>
-          <div class="entry-body">
-            <p>
-              A mobile-first finance app that runs from a single dependency-free HTML file.
-              A Python pipeline parses bank statements and a Chase CSV export, keyword-categorizes
-              ~1,500 transactions, detects recurring subscriptions, and reconciles the running
-              balance exactly. Ships with a 2026 Maryland payroll-tax engine that handles the
-              F-1 nonresident (FICA-exempt) case — validated to the cent against real pay stubs —
-              plus budgeting, savings goals, analytics, and pay-stub reconciliation.
-            </p>
-            <ul class="tags" aria-label="Technologies">
-              <li>JavaScript</li><li>Python</li><li>Pandas</li><li>ETL</li><li>localStorage</li><li>GitHub Pages</li>
-            </ul>
-          </div>
-        </article>
-
-        <article class="entry">
-          <div class="entry-lead">
-            <h3>Temp Card Tracker</h3>
-            <p class="impact">Catches bad roster data before it can cause a billing error.</p>
-            <div class="entry-links">
-              <a class="btn btn-primary btn-sm" href="https://github.com/Ayon0922/temp-card-tracker" target="_blank" rel="noopener">View Code<svg class="ico" width="16" height="16" aria-hidden="true"><use href="#i-out"/></svg></a>
-            </div>
-          </div>
-          <div class="entry-body">
-            <p>
-              A full-stack app that replaces juggling multiple Google Sheets for
-              temporary room-access key cards. A one-way ETL pipeline cleans a messy
-              multi-tab roster, a reference-set classifier resolves free-text cells
-              (fuzzy staff matching, broken date formats, junk detection), and a
-              data-quality report flags bad entries before they cause billing errors.
-            </p>
-            <ul class="tags" aria-label="Technologies">
-              <li>React</li><li>Express</li><li>SQLite</li><li>ETL</li><li>SheetJS</li>
-            </ul>
-          </div>
-        </article>
-
-        <article class="entry">
-          <div class="entry-lead">
-            <h3>Workout Analytics &amp; Recommendation Engine</h3>
-            <p class="impact">4,500+ rows of raw data → progression insights and real-time weight/rep targets.</p>
-            <div class="entry-links">
-              <a class="btn btn-primary btn-sm" href="https://web-production-4fe39.up.railway.app" target="_blank" rel="noopener">Live Demo<svg class="ico" width="16" height="16" aria-hidden="true"><use href="#i-out"/></svg></a>
-              <a class="btn btn-sm" href="https://github.com/Ayon0922/workout-analytics-engine" target="_blank" rel="noopener">View Code<svg class="ico" width="16" height="16" aria-hidden="true"><use href="#i-out"/></svg></a>
-            </div>
-          </div>
-          <div class="entry-body">
-            <p>
-              An end-to-end ETL pipeline processing 4,500+ rows of strength-training
-              data into a relational SQLite database — surfacing progression trends,
-              stall detection, and volume insights across 161 sessions via 7 interactive
-              Plotly dashboards. A Flask REST API on Railway serves a real-time engine
-              that prescribes weight/rep targets using Epley's e1RM and double-progression logic.
-            </p>
-            <ul class="tags" aria-label="Technologies">
-              <li>Python</li><li>Flask</li><li>SQLite</li><li>Plotly</li><li>ETL</li><li>Railway</li>
-            </ul>
-          </div>
-        </article>
-
-        <article class="entry">
-          <div class="entry-lead">
-            <h3>UMBC Parking Management System</h3>
-            <p class="impact">Eliminates 100% of double-booking conflicts under concurrent load.</p>
-            <div class="entry-links">
-              <a class="btn btn-primary btn-sm" href="https://umbc-psapp.streamlit.app" target="_blank" rel="noopener">Live Demo<svg class="ico" width="16" height="16" aria-hidden="true"><use href="#i-out"/></svg></a>
-              <a class="btn btn-sm" href="https://github.com/Ayon0922/umbc-parking-system" target="_blank" rel="noopener">View Code<svg class="ico" width="16" height="16" aria-hidden="true"><use href="#i-out"/></svg></a>
-            </div>
-            <p class="note">Demo login password: <code>admin</code></p>
-          </div>
-          <div class="entry-body">
-            <p>
-              A production-hardened relational database that automates campus parking
-              operations — from real-time sensor ingestion and permit enforcement to
-              automated citation billing. Eliminates 100% of double-booking conflicts
-              under concurrent load using per-spot advisory locks, and ships as a
-              one-command Docker stack (PostgreSQL + Streamlit + pgAdmin) that
-              auto-loads its schema and seed data on boot.
-            </p>
-            <ul class="tags" aria-label="Technologies">
-              <li>PostgreSQL</li><li>PL/pgSQL</li><li>Streamlit</li><li>Docker</li><li>Concurrency</li><li>Python</li>
-            </ul>
-          </div>
-        </article>
-
+    <article class="project" id="parking">
+      <div class="text">
+        <h3>UMBC parking system</h3>
+        <p class="point">Two drivers can't book the same spot, even when both requests land at the same moment.</p>
+        <p>A 13-table PostgreSQL database for sensor data, permits, reservations and citations. A trigger locks each spot while it checks for an overlap, so simultaneous bookings wait their turn. The database and its Streamlit console start with one Docker command.</p>
+        <p class="stack">PostgreSQL, PL/pgSQL, Docker, Streamlit</p>
+        <p class="actions"><a class="btn" href="https://umbc-psapp.streamlit.app" target="_blank" rel="noopener">Open demo</a><a class="btn" href="https://github.com/Ayon0922/umbc-parking-system" target="_blank" rel="noopener">View code</a></p>
+        <p class="fine">Demo password: admin</p>
       </div>
-    </div>
-  </section>
+      <figure class="code">
+<pre tabindex="0" aria-label="SQL from the double-booking trigger"><code>PERFORM pg_advisory_xact_lock(NEW.spot_id);
 
-  <!-- ─── Experience ────────────────────────── -->
-  <section id="experience" class="section" aria-labelledby="experience-heading">
-    <div class="container">
-      <h2 id="experience-heading">Experience</h2>
-      <div class="ledger">
+IF EXISTS (
+    SELECT 1 FROM Reservations
+    WHERE spot_id = NEW.spot_id
+      AND status  = 'Confirmed'
+      AND res_id  &lt;&gt; COALESCE(NEW.res_id, -1)
+      AND NEW.start_time &lt; end_time
+      AND NEW.end_time   &gt; start_time
+) THEN
+    RAISE EXCEPTION
+      'Double-booking rejected: spot % is
+       already reserved for that window.',
+      NEW.spot_id;
+END IF;</code></pre>
+        <figcaption>From the trigger that runs before every reservation is saved.</figcaption>
+      </figure>
+    </article>
 
-        <article class="entry">
-          <div class="entry-lead">
-            <h3>Learning Assistant</h3>
-            <p class="xp-org">University of Maryland, Baltimore County</p>
-            <p class="xp-meta">Sep 2026 – Present · Baltimore, MD</p>
-          </div>
-          <ul class="entry-body xp-points">
-            <li>Lead two weekly discussion sections of Math 150 (Pre-Calculus) for 74 students: teach, proctor individual quizzes, and grade student work.</li>
-            <li>Support the graduate TA in two weekly seminar sections, running group quiz activities for a combined roster of 150+ students.</li>
-            <li>Track quiz and assignment scores in Blackboard and watch performance trends across sections to keep grading accurate and consistent.</li>
-          </ul>
-        </article>
-
-        <article class="entry">
-          <div class="entry-lead">
-            <h3>Front Desk Assistant, Residential Life</h3>
-            <p class="xp-org">University of Maryland, Baltimore County</p>
-            <p class="xp-meta">Aug 2026 – Present · Baltimore, MD</p>
-          </div>
-          <ul class="entry-body xp-points">
-            <li>Process and log 100+ packages a day (~1,000 a week) in StarRez and Excel, keeping resident notifications 95%+ accurate.</li>
-            <li>Analyze package delivery timing patterns to help schedule desk staffing around peak hours.</li>
-            <li>Manage key and guest records for a campus residence hall, and serve as the first point of contact for residents' access and facilities requests during high-traffic shifts.</li>
-          </ul>
-        </article>
-
-        <article class="entry">
-          <div class="entry-lead">
-            <h3>Summer Conference Assistant, Events &amp; Conferences</h3>
-            <p class="xp-org">University of Maryland, Baltimore County</p>
-            <p class="xp-meta">May 2026 – Aug 2026 · Baltimore, MD</p>
-          </div>
-          <ul class="entry-body xp-points">
-            <li>Designed and shipped an internal web app (React · Express · SQLite) that replaced multiple shared spreadsheets for tracking room-access cards across 500+ guests, eliminating the roster errors that caused billing disputes.</li>
-            <li>Built a one-way ETL pipeline with a data-quality report that flags missing dates, duplicate card assignments, and invalid entries at the source — before they reach billing.</li>
-            <li>Managed real-time facilities data to resolve 100% of operational and guest-emergency issues for 500+ conference guests.</li>
-            <li>Maintained a 99% hospitality satisfaction score through standardized, data-logged room inspections and compliance audits.</li>
-          </ul>
-        </article>
-
-        <article class="entry">
-          <div class="entry-lead">
-            <h3>Co-Founder</h3>
-            <p class="xp-org">Boomerang BD</p>
-            <p class="xp-meta">Apr 2021 – Jan 2024 · Bangladesh</p>
-          </div>
-          <div class="entry-body">
-            <p>Co-founded and ran an online consumer-products store (soft toys, anime figures, floral bags) selling through Instagram and Facebook.</p>
-            <ul class="xp-points">
-              <li>Grew the business from a $300 starting investment to $3,000+ in revenue per quarter.</li>
-              <li>Ran social media surveys and collected customer feedback to decide which products to stock.</li>
-              <li>Managed inventory and analyzed sales patterns to adjust the product mix toward what sold.</li>
-              <li>Built the brand's Instagram and Facebook audience to 20K+ followers.</li>
-            </ul>
-          </div>
-        </article>
-
-        <article class="entry">
-          <div class="entry-lead">
-            <h3>Assistant Manager</h3>
-            <p class="xp-org">Cha Café</p>
-            <p class="xp-meta">Mar 2023 – Jul 2023 · Bangladesh</p>
-            <p class="xp-prev">Previously Barista · Aug 2022 – Mar 2023</p>
-          </div>
-          <div class="entry-body">
-            <p>Promoted from Barista after helping grow average daily sales by about 50% in my first 6 months, at one of 7 franchise locations.</p>
-            <ul class="xp-points">
-              <li>Analyzed weekly sales trends to find the best-selling items and forecast demand, then planned stock orders to match.</li>
-              <li>Designed an ordering plan that bought only what was needed plus a small buffer, cutting excess inventory costs with zero stockouts.</li>
-              <li>Kept average service time under 90 seconds per order across ~500 customers a day, ranking the store #1 of 7 franchise locations for 4 straight months and keeping it in the top 3 throughout.</li>
-            </ul>
-            <p class="xp-sub">As Barista</p>
-            <ul class="xp-points">
-              <li>Ran the store alone during the noon rush, covering the coffee station, the food station and the POS.</li>
-              <li>Tracked weekly earnings with the store manager to plan restocking of supplies and food items.</li>
-              <li>Built strong rapport with regular customers and was often complimented for service quality.</li>
-            </ul>
-          </div>
-        </article>
-
+    <article class="project" id="workout">
+      <div class="text">
+        <h3>Workout analytics engine</h3>
+        <p class="point">I had over a year of gym logs and no idea what to lift next.</p>
+        <p>The pipeline cleans more than 4,500 raw rows into SQLite and feeds 7 Plotly dashboards covering 161 sessions. A Flask API then recommends the next weight and reps, using estimated one-rep max and double progression.</p>
+        <p class="stack">Python, Pandas, Flask, SQLite, Plotly</p>
+        <p class="actions"><a class="btn" href="https://web-production-4fe39.up.railway.app" target="_blank" rel="noopener">Open demo</a><a class="btn" href="https://github.com/Ayon0922/workout-analytics-engine" target="_blank" rel="noopener">View code</a></p>
       </div>
-    </div>
-  </section>
+      <figure class="chart">
+        <div class="chart-head">
+          <h4 id="chart-title">Estimated one-rep max, in pounds</h4>
+          <label>Exercise <select id="exercise"></select></label>
+        </div>
+        <div class="plot" id="plot"></div>
+        <figcaption id="chart-note"></figcaption>
+        <details><summary>Show as a table</summary><div class="scroll"><table><thead><tr><th>Date</th><th>Best set</th><th>Estimated max</th></tr></thead><tbody id="chart-rows"></tbody></table></div></details>
+      </figure>
+    </article>
 
-  <!-- ─── About ─────────────────────────────── -->
-  <section id="about" class="section" aria-labelledby="about-heading">
-    <div class="container split">
-      <h2 id="about-heading">About</h2>
-      <div class="prose">
-        <p>
-          I care about correctness and good schema design — the unglamorous work
-          that makes data trustworthy. My focus is the full path from raw source
-          to usable insight: modeling the data, writing performant SQL, and
-          building ETL that cleans and validates instead of blindly loading.
-        </p>
-        <p>
-          Most of my projects come from real problems. My most recent one replaced
-          a fragile stack of shared spreadsheets with a single app that flags bad
-          data before it can cause a mistake — because when a system is used to
-          charge people, "close enough" isn't good enough.
-        </p>
-        <dl class="edu">
-          <dt>Education</dt>
-          <dd>B.S. Computer Science, University of Maryland,
-          Baltimore County (UMBC) · Expected May 2027. Coursework: Data Structures,
-          Database Management Systems, Design &amp; Algorithms, Software Engineering,
-          Introduction to Data Science, Machine Learning, Artificial Intelligence,
-          Linear Algebra, Statistics.</dd>
-        </dl>
+    <article class="project" id="moneymate">
+      <div class="text">
+        <h3>MoneyMate</h3>
+        <p class="point">A budget app that starts from real bank exports, so nobody has to type in a year of spending.</p>
+        <p>A Python pipeline parses and categorizes about 1,500 transactions, spots subscriptions and reconciles the running balance. The app also estimates Maryland payroll tax for nonresident filers, checked to the cent against real pay stubs. It runs in the browser and works offline.</p>
+        <p class="stack">Python, JavaScript, GitHub Pages</p>
+        <p class="actions"><a class="btn" href="https://ayon0922.github.io/moneymate/" target="_blank" rel="noopener">Open app</a><a class="btn" href="https://github.com/Ayon0922/moneymate" target="_blank" rel="noopener">View code</a></p>
       </div>
-    </div>
-  </section>
+      <figure class="shots phones">
+        <button class="zoom" type="button"><img src="assets/moneymate-dashboard.webp" width="640" height="1235" loading="lazy" alt="MoneyMate home screen with balance, monthly spending and suggestions"></button>
+        <button class="zoom" type="button"><img src="assets/moneymate-analytics.webp" width="640" height="1235" loading="lazy" alt="MoneyMate analytics screen with a six-month spending chart and category totals"></button>
+        <figcaption>Home and analytics screens, with demo data.</figcaption>
+      </figure>
+    </article>
+  </div>
+</section>
 
-  <!-- ─── Skills ────────────────────────────── -->
-  <section id="skills" class="section" aria-labelledby="skills-heading">
-    <div class="container split">
-      <h2 id="skills-heading">Technical Skills</h2>
-      <dl class="skill-table">
-        <dt>Languages &amp; Query</dt>
-        <dd>Python · SQL · PostgreSQL · C++ · JavaScript</dd>
-        <dt>Data &amp; Analytics</dt>
-        <dd>Pandas · NumPy · ETL Pipelines · DBMS / Data Modeling · Tableau · Power BI · Excel</dd>
-        <dt>Frameworks &amp; Tools</dt>
-        <dd>Flask · Streamlit · React · Node / Express · Docker · Railway · Git / GitHub</dd>
-      </dl>
-    </div>
-  </section>
+<section class="experience" id="experience">
+  <div class="wrap">
+    <h2>Experience</h2>
+    <ol class="jobs">
+      <li>
+        <p class="when">Sep 2026 to present</p>
+        <div><h3>Learning Assistant, Mathematics</h3><p class="where">UMBC</p>
+        <p>I lead two weekly Pre-Calculus sections for 74 students: teaching, proctoring quizzes, grading, and tracking scores in Blackboard.</p></div>
+      </li>
+      <li>
+        <p class="when">Aug 2026 to present</p>
+        <div><h3>Front Desk Assistant, Residential Life</h3><p class="where">UMBC</p>
+        <p>I log more than 100 packages a day in StarRez and Excel, with over 95% of notifications accurate, and use delivery timing to help plan staffing for peak hours.</p></div>
+      </li>
+      <li>
+        <p class="when">May to Aug 2026</p>
+        <div><h3>Summer Conference Assistant, Events &amp; Conferences</h3><p class="where">UMBC</p>
+        <p>I was the first point of contact for conference guests, handling check-ins, lockouts and room changes. I also designed and built the <a href="#card-tracker">temp card tracker</a>.</p></div>
+      </li>
+      <li>
+        <p class="when">Aug 2022 to Jul 2023</p>
+        <div><h3>Assistant Manager, promoted from Barista</h3><p class="where">Cha Café, Bangladesh</p>
+        <p>I helped grow daily sales by about 50% in six months, then forecast demand from weekly sales data with no stockouts.</p></div>
+      </li>
+      <li>
+        <p class="when">Apr 2021 to Jan 2024</p>
+        <div><h3>Co-founder</h3><p class="where">Boomerang BD, Dhaka</p>
+        <p>I helped turn $300 into an online store earning over $3,000 a quarter with more than 20,000 followers, using sales patterns and customer surveys to choose what to stock.</p></div>
+      </li>
+    </ol>
+  </div>
+</section>
 
-  <!-- ─── Contact ───────────────────────────── -->
-  <section id="contact" class="section contact" aria-labelledby="contact-heading">
-    <div class="container">
-      <h2 id="contact-heading">Get in touch</h2>
-      <p class="contact-lede">I'm open to internships and collaboration in data engineering and analytics. The fastest way to reach me:</p>
-      <div class="cta-row">
-        <a class="btn btn-primary" href="mailto:ayonr1@umbc.edu"><svg class="ico" width="16" height="16" aria-hidden="true"><use href="#i-mail"/></svg>Email me</a>
-        <a class="btn" href="https://www.linkedin.com/in/ayonrahman0922" target="_blank" rel="noopener">LinkedIn<svg class="ico" width="16" height="16" aria-hidden="true"><use href="#i-out"/></svg></a>
-        <a class="btn" href="https://github.com/Ayon0922" target="_blank" rel="noopener">GitHub<svg class="ico" width="16" height="16" aria-hidden="true"><use href="#i-out"/></svg></a>
-      </div>
-      <p class="contact-mail">ayonr1@umbc.edu</p>
+<section class="skills" id="skills">
+  <div class="wrap">
+    <h2>Skills, and where I've used them</h2>
+    <dl>
+      <div><dt>SQL and data modeling</dt><dd><a href="#parking">Parking system</a>, <a href="#card-tracker">card tracker</a>, <a href="#basic-needs">basic needs dashboard</a>, <a href="#workout">workout engine</a></dd></div>
+      <div><dt>Python</dt><dd><a href="#basic-needs">Basic needs dashboard</a>, <a href="#workout">workout engine</a>, <a href="#moneymate">MoneyMate</a>, <a href="#parking">parking system</a></dd></div>
+      <div><dt>ETL and data validation</dt><dd><a href="#card-tracker">Card tracker</a>, <a href="#basic-needs">basic needs dashboard</a>, <a href="#workout">workout engine</a>, <a href="#moneymate">MoneyMate</a></dd></div>
+      <div><dt>Dashboards</dt><dd><a href="#workout">Workout engine</a> in Plotly, <a href="#parking">parking system</a> in Streamlit</dd></div>
+      <div><dt>JavaScript and React</dt><dd><a href="#card-tracker">Card tracker</a>, <a href="#moneymate">MoneyMate</a></dd></div>
+      <div><dt>Docker</dt><dd><a href="#parking">Parking system</a></dd></div>
+      <div><dt>Also</dt><dd>Tableau, Power BI, Excel, NumPy, C++, Git, Jira</dd></div>
+    </dl>
+    <div class="school">
+      <h3>B.S. in Computer Science, expected May 2027</h3>
+      <p>University of Maryland, Baltimore County. Coursework includes database management systems, data structures, algorithms, software engineering, data science, machine learning, artificial intelligence, statistics and linear algebra.</p>
     </div>
-  </section>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="wrap">
+    <h2>Hiring for a data role?</h2>
+    <p class="mail"><a href="mailto:ayonr1@umbc.edu">ayonr1@umbc.edu</a></p>
+    <p class="actions">
+      <button class="btn solid" id="copy" type="button">Copy email</button>
+      <a class="btn" href="Ayon-Rahman-Resume.pdf" target="_blank" rel="noopener">View resume</a>
+      <a class="link" href="https://www.linkedin.com/in/ayonrahman0922" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="link" href="https://github.com/Ayon0922" target="_blank" rel="noopener">GitHub</a>
+    </p>
+  </div>
+</section>
 </main>
 
-<footer class="site-footer">
-  <div class="container">
-    <p>© <span id="year">2026</span> Ayon Rahman · Built with HTML, CSS &amp; a little JavaScript.</p>
-  </div>
-</footer>
+<dialog id="viewer" aria-label="Enlarged screenshot"><button class="btn solid" type="button">Close</button><img alt=""></dialog>
 
-<script>
-  document.getElementById('year').textContent = new Date().getFullYear();
-
-  // highlight the nav link for the section in view
-  (function () {
-    const links = [...document.querySelectorAll('.nav-links a')];
-    const byId = new Map(links.map(a => [a.getAttribute('href').slice(1), a]));
-    const obs = new IntersectionObserver((entries) => {
-      entries.forEach(e => {
-        if (e.isIntersecting) {
-          links.forEach(l => l.removeAttribute('aria-current'));
-          const a = byId.get(e.target.id);
-          if (a) a.setAttribute('aria-current', 'true');
-        }
-      });
-    }, { rootMargin: '-45% 0px -50% 0px' });
-    document.querySelectorAll('main section[id]').forEach(s => obs.observe(s));
-  })();
-</script>
+<script src="assets/classify.js"></script>
+<script src="assets/workouts.js"></script>
+<script src="script.js"></script>
 </body>
 </html>

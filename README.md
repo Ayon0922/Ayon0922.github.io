@@ -1,27 +1,15 @@
 # Ayon0922.github.io
 
-Personal portfolio — [ayon0922.github.io](https://ayon0922.github.io)
+Source for [ayon0922.github.io](https://ayon0922.github.io), my data engineering and analytics portfolio.
 
-Computer Science student at UMBC focused on **data engineering and analytics**:
-ETL pipelines, relational data modeling, and tools that turn messy real-world
-data into something people can trust.
-
-## Built with
-
-Plain HTML, CSS, and a little vanilla JavaScript — no build step, no framework.
-A single static page with a sticky nav, scroll-spy, reveal-on-scroll, and
-accessibility support (skip link, focus states, reduced-motion, semantic landmarks).
-
-## Structure
+Plain HTML, CSS and JavaScript, with no build step or outside requests. To run it locally: `python3 -m http.server`, then open http://localhost:8000.
 
 | File | Purpose |
 |---|---|
-| index.html | The page — About, Skills, Projects, Experience, Contact |
-| style.css | Refined dark theme, responsive layout |
-| Ayon-Rahman-Resume.pdf | Downloadable resume |
+| `index.html`, `style.css` | The page |
+| `script.js` | Cell sorter, workout chart, screenshot viewer |
+| `assets/classify.js` | Cell classifier from [temp-card-tracker](https://github.com/Ayon0922/temp-card-tracker), with made-up staff and cards |
+| `assets/workouts.js` | Best set per session, from [workout-analytics-engine](https://github.com/Ayon0922/workout-analytics-engine) |
+| `Ayon-Rahman-Resume.pdf` | Current resume |
 
-## Featured projects
-
-- **Temp Card Tracker** — full-stack tracker with a one-way ETL pipeline and a data-quality report (github.com/Ayon0922/temp-card-tracker)
-- **Workout Analytics & Recommendation Engine** — ETL + Flask + Plotly on Railway (github.com/Ayon0922/workout-analytics-engine)
-- **UMBC Parking Management System** — relational DB with pessimistic transaction locking (github.com/Ayon0922/CMSC461-DBMS-)
+The typeface is Archivo, under the SIL Open Font License (`assets/fonts/archivo-LICENSE.txt`).
