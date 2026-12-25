@@ -1,7 +1,7 @@
 /**
  * rules.js: the decision rules behind three of my projects, for the demos on this page.
  *
- *   Parking    github.com/Ayon0922/umbc-parking-system       check_reservation_overlap() in 01_schema.sql
+ *   Parking    github.com/Ayon0922/umbc-parking-system       check_reservation_overlap() in 02_routines.sql
  *   Workout    github.com/Ayon0922/workout-analytics-engine  compute_recommendation() in database.py
  *   MoneyMate  github.com/Ayon0922/moneymate                 index.html
  *
