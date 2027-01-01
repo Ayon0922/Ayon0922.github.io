@@ -90,6 +90,10 @@ if (motion) {
     mx = e.clientX / innerWidth * 2 - 1; my = e.clientY / innerHeight * 2 - 1;
     if (!live) { live = true; requestAnimationFrame(run); }
   });
+  hero.addEventListener('pointerleave', () => {        // settle level when the mouse leaves
+    mx = my = 0;
+    if (!live) { live = true; requestAnimationFrame(run); }
+  });
   addEventListener('resize', again);
 }
 
