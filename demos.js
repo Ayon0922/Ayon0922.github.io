@@ -182,6 +182,11 @@ const wait = ms => new Promise(r => setTimeout(r, motion ? ms : 0));
   [206, 424].forEach(x => put(bar, 'rect', { x, y: 74, width: 10, height: 28, rx: 3, fill: '#aeb8d2' }));
   const rack = put(bar, 'g', {});
   let shown = [];
+  const fit = () => {
+    const x = shown.reduce((s, p) => s + p[1] + 3, 3);
+    const half = bar.clientWidth < 480 ? Math.max(205, 114 + x + 20) : 320; // closer view on phones
+    bar.setAttribute('viewBox', `${320 - half} 0 ${half * 2} 176`);
+  };
   const loadBar = weight => {
     const plates = load(weight);
     const same = plates.findIndex((p, i) => p !== shown[i]), keep = same < 0 ? plates.length : same;
@@ -198,9 +203,8 @@ const wait = ms => new Promise(r => setTimeout(r, motion ? ms : 0));
       });
       x += w + 3;
     });
-    const half = bar.clientWidth < 480 ? Math.max(205, 114 + x + 20) : 320; // closer view on phones
-    bar.setAttribute('viewBox', `${320 - half} 0 ${half * 2} 176`);
     shown = plates;
+    fit();
   };
 
   let past = [], last, next;
@@ -276,7 +280,7 @@ const wait = ms => new Promise(r => setTimeout(r, motion ? ms : 0));
   });
   pick();
   let w = $('trail').clientWidth;
-  new ResizeObserver(() => { if ($('trail').clientWidth !== w) { w = $('trail').clientWidth; trail(); } }).observe($('trail'));
+  new ResizeObserver(() => { if ($('trail').clientWidth !== w) { w = $('trail').clientWidth; fit(); trail(); } }).observe($('trail'));
 }
 
 /* ---------- MoneyMate: a working slice of the app ---------- */

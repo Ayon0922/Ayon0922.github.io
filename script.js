@@ -11,90 +11,232 @@ const el = (tag, text, cls) => {
 const clamp = (v, a = 0, b = 1) => Math.min(Math.max(v, a), b);
 const part = (p, a, b) => clamp((p - a) / (b - a));      // progress within [a, b]
 const ease = t => t * t * (3 - 2 * t);
+const out = t => 1 - (1 - t) ** 3;
 const mix = (a, b, t) => a + (b - a) * t;
+const RAW = ['RL 91071', '6/12 - 3:05PM', 'Taylor', '15:20:30', 'Reslife 91001', 'June 19', 'Ravi', '2/30/2026', 'rl-91078', '6/14 19:25', 'jordan', 'RL91085', 'CONFC 91064', '2026-06-10', 'Quinn', 'see notes'];
+const BAD = new Set(['15:20:30', '2/30/2026', 'RL91085', 'see notes']);
 
-/* ---------- Scroll engine ----------
-   Each scene has draw(p), where p runs 0 to 1 as its track scrolls by.
-   Progress is eased toward the scroll position. Without motion, scenes draw once at 1. */
-const scenes = [];
-let ticking = false;
-const progress = s => {
-  const r = s.node.getBoundingClientRect(), H = innerHeight;
-  if (s.pin) return clamp(-r.top / (r.height - H));
-  if (s.flow) return clamp((H * .72 - r.top) / r.height);
-  return clamp((H * .45 - r.top) / (r.height - H * .72));
-};
-const tick = () => {
-  let busy = false;
-  for (const s of scenes) {
-    const want = progress(s);
-    const d = want - s.p;
-    if (Math.abs(d) < .0006 && !s.dirty) continue;
-    s.p = Math.abs(d) < .0006 ? want : s.p + d * .16;
-    s.dirty = false;
-    s.draw(s.p);
-    busy = true;
+/* ---------- Poster words: fitted to the page, split into letters ---------- */
+const words = [...document.querySelectorAll('.word')];
+words.forEach(w => {
+  let i = 0;
+  const split = node => [...node.childNodes].forEach(n => {
+    if (n.nodeType === 1) return split(n);
+    const bits = [...n.data].map(ch => { if (ch === ' ') return ' '; const s = el('i', ch); s.style.setProperty('--i', i++); return s; });
+    n.replaceWith(...bits);
+  });
+  split(w);
+  // On phones a two-word title sits on two lines
+  if (!w.querySelector('.w') && w.textContent.includes(' ')) {
+    const at = [...w.childNodes].findIndex(n => n.nodeType === 3), a = el('span', null, 'w'), b = el('span', null, 'w');
+    const kids = [...w.childNodes];
+    a.append(...kids.slice(0, at)); b.append(...kids.slice(at + 1));
+    w.replaceChildren(a, ' ', b);
   }
-  if (busy) requestAnimationFrame(tick); else ticking = false;
+});
+const fit = () => {
+  const W = root.clientWidth, H = innerHeight, small = W <= 900;
+  words.forEach(w => {
+    w.style.fontSize = '100px';
+    const range = document.createRange();
+    const wide = n => { range.selectNodeContents(n); return [...n.querySelectorAll('i')].reduce((m, i) => Math.max(m, i.offsetLeft + i.offsetWidth), 0) - n.querySelector('i').offsetLeft; };
+    const g = parseFloat(getComputedStyle(root).getPropertyValue('--g')) || 0;
+    const room = w.parentElement.clientWidth - 2 * (small ? 18 : clamp(W * .028, 18, 40));
+    const parts = small ? [...w.querySelectorAll('.w')] : [];
+    const widest = parts.length ? Math.max(...parts.map(wide)) : wide(w);
+    const cap = small ? H * (parts.length ? (w.closest('.hero') ? .2 : .17) : .3) : H * (w.closest('.contact') ? .32 : .5);
+    const quiet = w.closest('.act') ? (small ? .82 : .62) : w.closest('.hero') && !small ? .86 : 1;
+    w.style.fontSize = Math.min(room / widest * 100, cap / .8) * quiet + 'px';
+    w.parentElement.classList.toggle('two', parts.length > 1);
+  });
 };
-const wake = () => { if (motion && !ticking) { ticking = true; requestAnimationFrame(tick); } };
-const scene = (node, draw, opts = {}) => {
-  const s = { node, draw, p: 0, dirty: true, ...opts };
-  if (motion) { s.p = progress(s); draw(s.p); scenes.push(s); } else draw(1);
-  return () => { if (motion) { s.dirty = true; wake(); } else draw(1); };
-};
-addEventListener('scroll', wake, { passive: true });
+fit();
+if (document.fonts) document.fonts.ready.then(fit);
 
-/* ---------- Hero: key cards ---------- */
+/* ---------- Tape: the raw cells, run past like film ---------- */
+const tapes = [...document.querySelectorAll('.tape span')];
+tapes.forEach(t => { for (let n = 0; n < 3; n++) RAW.forEach(r => t.append(el('i', r, BAD.has(r) ? 'no' : ''))); });
+
+/* ---------- The card: one object, a new job in every scene ---------- */
+const card = $('card'), twin = $('twin'), faces = [...card.querySelectorAll('.face')];
+{
+  // Lat pulldown, estimated one-rep max for all 44 sessions (assets/workouts.js)
+  const log = [158, 165, 138, 115, 120, 178, 165, 200, 173, 165, 200, 154, 200, 190, 210, 205, 178, 173, 208, 195, 185, 200, 173, 215, 190, 215, 210, 205, 173, 190, 114, 154, 173, 200, 173, 160, 187, 215, 200, 173, 190, 161, 154, 173];
+  const d = log.map((v, i) => `${i ? 'L' : 'M'}${(i / (log.length - 1) * 376 + 2).toFixed(1)} ${(126 - (v - 110) / 108 * 120).toFixed(1)}`).join('');
+  card.querySelector('.f4 path').setAttribute('d', d);
+  card.querySelector('.f4 path').setAttribute('pathLength', 1);
+  const copy = card.querySelector('.f3').cloneNode(true);
+  copy.querySelector('s').textContent = 'Rejected';
+  twin.append(copy);
+}
+faces.forEach((n, i) => { n.style.transform = `rotateY(${i % 2 * 180}deg) translateZ(4px)`; });
+twin.firstChild.style.transform = 'translateZ(4px)';
+const slots = [...document.querySelectorAll('.slot')];
+const acts = slots.map(s => s.closest('section'));
+
+/* What floats around the card in each act */
+const bitsOf = id => $(id).querySelector('.bits');
+const few = root.clientWidth <= 900;
+const spot = (i, n) => { // places beside the card
+  if (few) return [(i % 2 ? 1 : -1) * (.34 + (i % 3) * .1), (i < n / 2 ? -.5 - (i % 4 >> 1) * .15 : .5 + (i % 4 >> 1) * .17)];
+const row = i >> 1, rows = Math.max(n / 2 - 1, 1); // two loose columns, clear of the title
+  return [(i % 2 ? 1 : -1) * (.92 + (row % 2) * .46), -.36 + row / rows * .74];
+};
+const cells = (few ? ['15:20:30', 'June 19', 'RL 91071', 'see notes', 'Ravi', '2/30/2026', 'rl-91078', 'Quinn'] : ['15:20:30', 'June 19', 'Ravi', 'Reslife 91001', 'RL 91071', 'rl-91078', 'jordan', '2026-06-10', 'RL91085', 'see notes']).map((raw, i) => { const n = el('div', raw, 'bit'); bitsOf('card-tracker').append(n); return { n, raw, bad: BAD.has(raw), at: spot(i, few ? 8 : 10), r: (i * 47 % 16) - 8 }; });
+const SPEND = [['Weis Markets', '$46.12', '#34d399'], ['Lyft', '$14.20', '#38bdf8'], ['Netflix', '$15.49', '#a78bfa'], ['DoorDash', '$23.40', '#fb923c'], ['Iron House Gym', '$30.00', '#22d3ee'], ['Amazon', '$38.99', '#fbbf24'], ['AMC', '$24.50', '#f472b6'], ['Shell', '$34.20', '#38bdf8']];
+const spends = SPEND.slice(0, 6).map(([name, amount, c], i) => { const n = el('div', null, 'bit'), b = el('b'); b.style.background = c; n.append(b, `${name}  ${amount}`); bitsOf('moneymate').append(n); return { n, at: few ? [(i % 2 ? .3 : -.3), .62 + (i >> 1) * .2] : spot(i, 6), r: (i * 31 % 8) - 4 }; });
+const stat = (big, small) => { const n = el('div', null, 'stat'), s = el('strong', big); n.append(s, small); bitsOf('basic-needs').append(n); return s; };
+const rowsN = stat('10,000', 'rows checked and saved'), rowsT = stat('8.1 s', 'of a 10 s target');
+
+const place = (list, slot, pin, draw) => {
+  const s = slot.getBoundingClientRect(), b = pin.getBoundingClientRect(), W = pin.clientWidth;
+  const cx = s.left - b.left + s.width / 2, cy = s.top - b.top + s.height / 2, w = s.width;
+  list.forEach((c, i) => {
+    c.w ||= c.n.offsetWidth; c.h ||= c.n.offsetHeight;
+    const x = clamp(cx + c.at[0] * Math.max(w, W * .2), c.w / 2 + 8, W - c.w / 2 - 8), y = cy + c.at[1] * w * .72;
+    const [t, rot, size, o] = draw(c, i);
+    c.n.style.transform = `translate(${mix(x, cx, t) - c.w / 2}px,${mix(y, cy, t) - c.h / 2}px) rotate(${rot}deg) scale(${size})`;
+    c.n.style.opacity = o;
+  });
+};
+const SCENES = {
+  'card-tracker': (p, slot, pin) => place(cells, slot, pin, (c, i) => {
+    const at = .2 + (i % 8) * .05, t = part(p, at, at + .22), no = c.bad && p > at;
+    c.n.classList.toggle('no', no);
+    return c.bad ? [0, c.r, 1 + .06 * part(p, at, at + .08), 1]
+      : [t * t, c.r * (1 - t), 1 - t * .7, 1 - part(t, .85, 1)];
+  }),
+  'basic-needs': p => {
+    const t = part(p, .08, .62);
+    rowsN.textContent = Math.round(t * 10000).toLocaleString('en-US');
+    rowsT.textContent = (t * 8.1).toFixed(1) + ' s';
+    faces[2].style.setProperty('--hide', ease(part(p, .2, .7)));
+  },
+  parking: p => {
+    const s = part(p, .42, .5);
+    faces[3].style.setProperty('--so', s ? 1 : 0); faces[3].style.setProperty('--st', mix(2.2, 1, out(s)));
+  },
+  workout: p => { const path = faces[4].querySelector('path'); path.style.strokeDasharray = 1; path.style.strokeDashoffset = 1 - part(p, .05, .75); },
+  moneymate: (p, slot, pin) => place(spends, slot, pin, (c, i) => { const t = out(part(p, .08 + i * .05, .4 + i * .05)); return [1 - t, c.r * t + (1 - t) * 40, mix(.3, 1, t), part(t, 0, .12)]; })
+};
+
 if (motion) {
-  const hero = $('top'), deck = $('deck'), cards = [...deck.children], intro = $('intro'), pick = $('pick');
+  const seen = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); seen.unobserve(e.target); } }), { rootMargin: '0px 0px -12% 0px' });
+  words.forEach(w => seen.observe(w));
+
+  const pins = acts.map(a => a.querySelector('.pin'));
+  const tilt = [-5, 3, -3, 2, -3, 3, -5];             // resting angle in each scene
+  const state = acts.map(() => ({ p: 0, e: 0, done: false }));
   const born = performance.now();
-  let mx = 0, my = 0, tx = 0, ty = 0;
-  const draw = p => {
-    const W = deck.clientWidth, H = deck.clientHeight, small = W <= 900, S = Math.min(W, 1420);
-    const inn = 1 - Math.pow(1 - clamp((performance.now() - born) / 1100), 4);
-    const e = ease(part(p, .08, .72));
-    const cw = cards[0].offsetWidth, ch = cards[0].offsetHeight;
-    const s = small ? Math.min(1, (H * .74 / 4.3) / (ch * .62)) : Math.min(1, (S - 70) / 5 / cw * .97);
-    cards.forEach((c, i) => {
-      const k = i - 2, f = 2 - i;             // f: place in the stacked hand, first project on top
-      const a = small
-        ? { x: f * 17, y: H * .5 - ch * .36 + Math.abs(f) * 7, z: (4 - i) * 14, rx: 16, ry: -10, rz: f * 6 * inn - 4, s: .86 }
-        : { x: Math.min(W * .245, 390) + f * -30 * inn, y: f * 34 * inn + 10, z: (4 - i) * 34 - 40, rx: 20, ry: -26, rz: (f * -7 - 7) * inn, s: 1.04 };
-      const b = small
-        ? { x: 0, y: k * H * .143 + H * .072, z: i * 12, rx: -12, ry: 0, rz: 0, s }
-        : { x: k * (S - 70) / 5, y: 54 + k * k * 13, z: 0, rx: 0, ry: k * -7, rz: k * 3.2, s };
-      const q = ease(clamp(e * 1.5 - Math.abs(k) * .12));
-      const v = n => mix(a[n], b[n], q);
-      const y = v('y') + (1 - inn) * H * .6;
-      c.style.transform = `translate3d(${v('x')}px,${y}px,${v('z')}px) rotateX(${v('rx') - ty * 7}deg) rotateY(${v('ry') + tx * 11}deg) rotateZ(${v('rz')}deg) scale(${v('s')})`;
+  let mx = 0, my = 0, tx = 0, ty = 0, busy = false, still = 0;
+
+  const measure = () => {
+    fit();
+    pins.forEach(p => {
+      if (!p) return;
+      const a = p.parentElement;
+      a.classList.remove('tall');
+      a.style.setProperty('--ph', p.scrollHeight + 'px');
+      a.classList.toggle('tall', p.scrollHeight > innerHeight * 1.14); // too tall to pin: play while it passes
     });
-    const out = part(p, .03, .34);
-    intro.style.opacity = 1 - out;
-    intro.style.transform = `translateY(${-out * 90}px)`;
-    intro.style.visibility = out === 1 ? 'hidden' : '';
-    const inP = ease(part(p, .42, .7));
-    pick.style.opacity = inP;
-    pick.style.transform = `translateY(${(1 - inP) * 40}px)`;
+    [...cells, ...spends].forEach(c => { c.w = c.h = 0; });
   };
-  const again = scene(hero, draw, { pin: true });
-  const run = () => {
+  const frame = () => {
+    const H = innerHeight, W = root.clientWidth;
+    let moved = false;
+    const top = acts.map(a => a.getBoundingClientRect());
+    acts.forEach((a, k) => {                            // ease progress toward the scroll position
+      const s = state[k], r = top[k];
+      const wantP = s.done ? 1 : a.classList.contains('tall') ? clamp((H * .3 - r.top) / (H * .55)) : r.height > H + 40 && pins[k] ? clamp(-r.top / (r.height - pins[k].offsetHeight)) : 0;
+      const wantE = k ? clamp(1 - r.top / H) : 1;
+      for (const [key, want] of [['p', wantP], ['e', wantE]]) {
+        const d = want - s[key];
+        if (Math.abs(d) > .0006) { s[key] += d * .2; moved = true; } else s[key] = want;
+      }
+    });
+    let k = 0;
+    while (k < acts.length - 1 && state[k + 1].e > 0) k++;
+    const s = state[k], e = ease(s.e), b = slots[k].getBoundingClientRect(), prev = k ? slots[k - 1].getBoundingClientRect() : b;
+    const gap = k ? (top[k].top - top[k - 1].bottom) / H : 0;
+    const near = gap < .2, t = near ? e : 1;            // next door: hand over. Across a demo: arrive fresh.
+    // Leaving for a demo, the card clears out faster than the page does
+    const away = k < acts.length - 1 && top[k + 1].top - top[k].bottom > H * .2 ? clamp((H - top[k].bottom) / (H * .5)) : 0;
+    const hump = Math.sin(Math.PI * clamp(s.e));
+    const cx = mix(prev.left + prev.width / 2, b.left + b.width / 2, t), cy = mix(prev.top + prev.height / 2, b.top + b.height / 2, t);
+    const intro = 1 - out(clamp((performance.now() - born - 250) / 1200));
+    const angle = 180 * (k ? k - 1 + e : 0) - (k ? 0 : intro * 180);
+    const size = mix(prev.width, b.width, t) / 440 * (1 + (near ? .1 : .05) * hump);
     tx += (mx - tx) * .1; ty += (my - ty) * .1;
-    again();
-    if (performance.now() - born < 1150 || Math.abs(mx - tx) + Math.abs(my - ty) > .004) requestAnimationFrame(run); else live = false;
+    const rz = mix(tilt[Math.max(k - 1, 0)], tilt[k], e) + hump * (k % 2 ? 9 : -9), rx = 4 - ty * 6 + hump * 12, ry = angle + tx * 7 + (s.p - .5) * 8 * (k ? 1 : 0);
+    const shown = cy > -H * .5 && cy < H * 1.5;
+    card.style.visibility = shown ? '' : 'hidden';
+    card.style.transform = `translate3d(${cx}px,${cy + intro * H - away * H * .45}px,0) rotateX(${rx}deg) rotateZ(${rz}deg) rotateY(${ry}deg) scale(${size})`;
+    const f = angle / 180;
+    faces.forEach((n, i) => { const on = Math.abs(f - i) < 1 || (f < 0 && i < 2); n.style.display = on ? '' : 'none'; });
+    acts.forEach((a, i) => { const go = SCENES[a.id]; if (go && top[i].top < H && top[i].bottom > 0) go(state[i].p, slots[i], pins[i]); });
+
+    // Parking: a second request for the same spot, thrown out by the first
+    const q = state[3].p, park = top[3], ps = slots[3].getBoundingClientRect(), live = (park.top < 1 || acts[3].classList.contains('tall')) && park.bottom > H * .3 && q > 0;
+    twin.style.visibility = live ? '' : 'hidden';
+    if (live) {
+      const small = W <= 900;
+      twin.style.zIndex = small ? 1 : '';
+      const hit = part(q, .05, .42), off = out(part(q, .42, .8)), z = ps.width / 440;
+      const x = ps.left + ps.width / 2 + (1 - hit * hit) * W * .8 + ps.width * .16 * hit * (1 - off) + off * (small ? ps.width * .34 : ps.width * .98);
+      const y = ps.top + ps.height / 2 - ps.height * .1 * hit + off * (small ? ps.height * .6 : -ps.height * .12);
+      twin.style.transform = `translate3d(${x}px,${y}px,${small ? 60 : -40}px) rotateX(6deg) rotateZ(${mix(-8, 3, hit) + off * 7}deg) rotateY(${off * 14}deg) scale(${z * mix(1, small ? .6 : .84, off)})`;
+      const st = part(q, .5, .58), face = twin.firstChild;
+      face.style.setProperty('--so', st ? 1 : 0); face.style.setProperty('--st', mix(2.4, 1, out(st)));
+    }
+    tapes.forEach((n, i) => { const r = n.parentElement.getBoundingClientRect(); if (r.top < H + 60 && r.bottom > -60) n.style.transform = `translateX(${(i % 2 ? -900 : -120) + (i % 2 ? 1 : -1) * (H - r.top) * .25}px)`; });
+
+    if (moved || intro > 0 || Math.abs(mx - tx) + Math.abs(my - ty) > .004) still = 0; else still++;
+    if (still < 3) requestAnimationFrame(frame); else busy = false;
   };
-  let live = true;
-  requestAnimationFrame(run);
-  hero.addEventListener('pointermove', e => {
-    if (e.pointerType !== 'mouse') return;
-    mx = e.clientX / innerWidth * 2 - 1; my = e.clientY / innerHeight * 2 - 1;
-    if (!live) { live = true; requestAnimationFrame(run); }
+  const wake = () => { still = 0; if (!busy) { busy = true; requestAnimationFrame(frame); } };
+  measure(); wake();
+  addEventListener('scroll', wake, { passive: true });
+  addEventListener('resize', () => { measure(); wake(); });
+  addEventListener('load', () => { measure(); wake(); });
+  if (document.fonts) document.fonts.ready.then(() => { measure(); wake(); });
+  addEventListener('pointermove', e => { if (e.pointerType !== 'mouse') return; mx = e.clientX / innerWidth * 2 - 1; my = e.clientY / innerHeight * 2 - 1; wake(); });
+  root.addEventListener('pointerleave', () => { mx = my = 0; wake(); });
+
+  // A link straight to a project shows its finished scene, not the first frame of it
+  const finish = hash => { const i = acts.findIndex(a => '#' + a.id === hash); if (i > 0 && pins[i]) { state[i].done = true; wake(); } };
+  addEventListener('click', e => { const a = e.target.closest('a[href^="#"]'); if (a) finish(a.hash); });
+  addEventListener('hashchange', () => finish(location.hash));
+  finish(location.hash);
+} else {
+  // No motion: each scene gets its own card, already finished
+  const still = () => slots.forEach((s, i) => {
+    const f = s.firstChild || faces[i].cloneNode(true);
+    f.style.cssText = `display:flex;transform:scale(${s.clientWidth / 440})`;
+    f.style.setProperty('--hide', 1);
+    s.style.overflow = 'visible';
+    if (!s.firstChild) s.append(f);
   });
-  hero.addEventListener('pointerleave', () => {        // settle level when the mouse leaves
-    mx = my = 0;
-    if (!live) { live = true; requestAnimationFrame(run); }
-  });
-  addEventListener('resize', again);
+  const settle = () => { fit(); still(); [...cells, ...spends].forEach(c => { c.w = c.h = 0; }); acts.forEach((a, i) => { if (/tracker|money/.test(a.id)) SCENES[a.id](1, slots[i], a.querySelector('.pin')); }); };
+  settle();
+  addEventListener('resize', settle);
+  if (document.fonts) document.fonts.ready.then(settle);
+}
+
+/* ---------- Top bar takes the ground it sits on ---------- */
+{
+  const bar = document.querySelector('.bar'), links = [...bar.querySelectorAll('nav a[href^="#"]')];
+  const grounds = [...document.querySelectorAll('[data-ground]')];
+  const under = () => { const s = grounds.filter(g => g.getBoundingClientRect().top <= 30).pop() || grounds[0]; bar.dataset.on = s.dataset.ground; };
+  under();
+  addEventListener('scroll', under, { passive: true });
+  addEventListener('resize', under);
+  addEventListener('load', under);
+  const here = new IntersectionObserver(es => es.forEach(e => {
+    if (!e.isIntersecting) return;
+    const id = e.target.closest('.projects') ? 'projects' : e.target.id;
+    links.forEach(a => a.getAttribute('href') === '#' + id ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'));
+  }), { rootMargin: '-50% 0px -49% 0px' });
+  grounds.forEach(s => here.observe(s));
 }
 
 /* ---------- Card tracker: the app's own classifier on made-up cells ---------- */
@@ -118,54 +260,6 @@ if (motion) {
     if (/^\d{1,4}[/-]\d{1,2}([/-]\d{1,4})?\b/.test(raw)) return ['flag', raw, 'Not a real date'];
     return ['flag', raw, 'No match found'];
   };
-
-  /* Scroll scene: a heap of raw cells flies into the right bins */
-  const heap = $('heap'), lists = {};
-  for (const b in names) {
-    const s = el('section'); s.dataset.bin = b;
-    s.append(el('h3', names[b]), lists[b] = el('ul'));
-    heap.append(s);
-  }
-  const chips = ['RL 91071', '6/12 - 3:05PM', 'Taylor', '15:20:30', 'Reslife 91001', 'June 19', 'Ravi', '2/30/2026', 'rl-91078', '6/14 19:25', 'jordan', 'RL91085', 'CONFC 91064', '2026-06-10', 'Quinn', 'see notes']
-    .map((raw, i) => {
-      const [bin, clean] = sort(raw), li = el('li', raw);
-      lists[bin].append(li);
-      return { li, raw, clean, i };
-    });
-  const heads = [...heap.querySelectorAll('section')];
-  const measure = () => {
-    const W = heap.offsetWidth, H = heap.offsetHeight;
-    chips.forEach(c => {
-      const { li, i } = c;
-      c.li.textContent = c.raw;
-      const x0 = li.offsetLeft, y0 = li.offsetTop;
-      // Scatter on a loose spiral around the middle of the stage
-      const a = i * 2.4, r = Math.sqrt((i + .6) / chips.length);
-      c.dx = W / 2 + Math.cos(a) * r * W * .42 - li.offsetWidth / 2 - x0;
-      c.dy = H / 2 + Math.sin(a) * r * H * .46 - 16 - y0;
-      c.rot = ((i * 47) % 50) - 25;
-      c.z = ((i * 31) % 7) / 7;
-    });
-  };
-  heap.style.position = 'relative';
-  measure();
-  const redraw = scene(heap.closest('.track'), p => {
-    heads.forEach(h => {
-      const a = ease(part(p, .12, .5));
-      h.style.backgroundColor = h.style.boxShadow = '';
-      h.firstChild.style.opacity = a;
-      h.style.setProperty('background', a < 1 ? 'transparent' : '');
-      h.style.setProperty('box-shadow', a < 1 ? 'none' : '');
-    });
-    chips.forEach(c => {
-      const start = .16 + c.i * .032, e = ease(part(p, start, start + .26)), o = 1 - e;
-      c.li.style.transform = `translate(${c.dx * o}px,${c.dy * o - Math.sin(e * Math.PI) * 46}px) rotate(${c.rot * o}deg) scale(${1 + o * (.05 + c.z * .4)})`;
-      const done = e > .82;
-      if (c.done !== done) { c.done = done; c.li.textContent = done ? c.clean : c.raw; c.li.classList.toggle('done', done); }
-    });
-  });
-  let hw = heap.offsetWidth;
-  new ResizeObserver(() => { if (heap.offsetWidth !== hw) { hw = heap.offsetWidth; chips.forEach(c => { c.done = null; }); measure(); redraw(); } }).observe(heap);
 
   /* The sorter visitors can use */
   const LIMIT = 3;
@@ -205,278 +299,15 @@ if (motion) {
   $('hints').addEventListener('click', e => { if (e.target.tagName === 'BUTTON') add(e.target.textContent, true); });
 }
 
-/* ---------- Basic needs: 10,000 rows, one dot each ---------- */
-{
-  const cv = $('dots'), g = cv.getContext('2d');
-  const N = 10000, COLS = 125, ROWS = 80;
-  const groups = [4120, 2760, 1890, 1223, 7];
-  const FINE = 2, BAR = 20, GAP = 5;               // bars pack dots at half pitch
-  const to = new Float32Array(N * 2), grp = new Uint8Array(N);
-  { // shuffle rows across groups so the regrouping crosses over
-    const order = Array.from({ length: N }, (_, i) => i);
-    let seed = 7;
-    for (let i = N - 1; i > 0; i--) { seed = (seed * 16807) % 2147483647; const j = seed % (i + 1); [order[i], order[j]] = [order[j], order[i]]; }
-    let n = 0;
-    groups.forEach((size, gi) => { for (let k = 0; k < size; k++, n++) {
-      const id = order[n], w = BAR * FINE;
-      to[id * 2] = 2.5 + gi * (BAR + GAP) + (k % w) / FINE;
-      to[id * 2 + 1] = 72 - Math.floor(k / w) / FINE;
-      grp[id] = gi;
-    } });
-  }
-  let W = 0, H = 0;
-  const size = () => {
-    const r = Math.min(devicePixelRatio || 1, 2);
-    W = cv.clientWidth; H = cv.clientHeight;
-    cv.width = W * r; cv.height = H * r; g.setTransform(r, 0, 0, r, 0, 0);
-  };
-  size();
-  const fmt = n => n.toLocaleString('en-US');
-  const redraw = scene(cv.closest('.track'), p => {
-    const scan = part(p, .1, .58), done = Math.round(scan * N), m = part(p, .66, .95), u = W / COLS;
-    $('rows-n').textContent = fmt(done);
-    $('rows-t').textContent = (scan * 8.1).toFixed(1) + ' s';
-    $('rows-bar').style.width = scan * 81 + '%';
-    g.clearRect(0, 0, W, H);
-    const dot = mix(u * .62, u * .42, ease(m));
-    for (const lit of [false, true]) {
-      g.fillStyle = lit ? '#2fd3b5' : '#26365a';
-      for (let i = lit ? 0 : done; i < (lit ? done : N); i++) {
-        let x = i % COLS, y = (i / COLS) | 0;
-        if (m > 0) {
-          if (grp[i] === 4 && m > .8) continue;
-          const e = ease(clamp(m * 1.5 - (i % 97) / 97 * .5));
-          x = mix(x, to[i * 2], e); y = mix(y, to[i * 2 + 1], e);
-        }
-        g.fillRect(x * u, y * u, dot, dot);
-      }
-    }
-    // Bright scan line while rows are being checked
-    if (scan > 0 && scan < 1) {
-      const y = Math.floor(done / COLS) * u;
-      g.fillStyle = '#d8fff7'; g.fillRect(0, y, (done % COLS) * u, u * .8);
-    }
-    if (m > .8) {
-      g.globalAlpha = part(m, .8, 1);
-      g.font = `600 ${W < 420 ? 12 : 15}px Geist, sans-serif`; g.textAlign = 'center';
-      groups.forEach((n, i) => {
-        const cx = (2.5 + i * (BAR + GAP) + BAR / 2) * u;
-        g.fillStyle = i === 4 ? '#ffffff' : '#c3cbdf';
-        g.fillText(i === 4 ? 'Hidden' : fmt(n), cx, 80.5 * u);
-      });
-      g.strokeStyle = '#ffffff'; g.lineWidth = 1.5; g.setLineDash([5, 5]);
-      const bx = (2.5 + 4 * (BAR + GAP)) * u, bh = 13 * u;
-      g.beginPath(); g.roundRect(bx, 73 * u - bh, BAR * u, bh, 6); g.stroke(); g.setLineDash([]);
-      g.fillStyle = '#ffffff';
-      g.fillText(W < 420 ? '<10' : 'Under 10', bx + BAR / 2 * u, 73 * u - bh / 2 + 5);
-      g.globalAlpha = 1;
-    }
-  });
-  new ResizeObserver(() => { if (cv.clientWidth !== W) { size(); redraw(); } }).observe(cv);
-}
 
-/* ---------- Parking: two cars, one spot ---------- */
-{
-  const svg = $('lot'), says = $('says');
-  const car = (id, body, glass, beams) => `<g${id && ` id="${id}"`}>${beams ? `<g class="beams"><path d="M52 -22 262 -66V-2L52 -11Z" fill="url(#beam)"/><path d="M52 22 262 66V2L52 11Z" fill="url(#beam)"/></g>` : ''}
-    <rect x="-56" y="-29" width="112" height="58" rx="19" fill="${body}"/><rect x="-28" y="-23" width="58" height="46" rx="12" fill="${glass}"/><rect x="-18" y="-20" width="32" height="40" rx="7" fill="${body}"/>
-    <rect class="tail" x="-56" y="-22" width="6" height="12" rx="2" fill="#a33"/><rect class="tail" x="-56" y="10" width="6" height="12" rx="2" fill="#a33"/>${beams ? '<rect x="50" y="-23" width="6" height="13" rx="2" fill="#fff6dc"/><rect x="50" y="10" width="6" height="13" rx="2" fill="#fff6dc"/>' : ''}</g>`;
-  const parked = [[118, '#2b3654'], [219, '#363049'], [421, '#24404a'], [522, '#2f3852']];
-  svg.innerHTML = `<defs><linearGradient id="beam" gradientUnits="userSpaceOnUse" x1="50" y1="0" x2="265" y2="0"><stop stop-color="#fff0c4" stop-opacity=".5"/><stop offset="1" stop-color="#fff0c4" stop-opacity="0"/></linearGradient></defs>
-    <path d="M67 34V212M168 34V212M269.500 34V212M370.500 34V212M472 34V212M573 34V212" stroke="#7583ab" stroke-width="4" stroke-linecap="round"/>
-    <path d="M0 340H640" stroke="#33405f" stroke-width="3" stroke-dasharray="26 22"/>
-    <rect id="bay" x="277" y="38" width="86" height="172" rx="12" fill="#ffb84d" fill-opacity="0" stroke="#ffb84d" stroke-width="3" stroke-opacity="0"/>
-    <text id="num" x="320" y="134" text-anchor="middle" font-size="42" fill="#7583ab">3</text>
-    ${parked.map(([x, c]) => `<g transform="translate(${x} 124) rotate(-90)">${car('', c, '#111a30')}</g>`).join('')}
-    ${car('carB', '#c9d3ec', '#1b2540', true)}${car('carA', '#ffb84d', '#33240b', true)}
-    <g id="lock"><circle r="36" fill="#0b1020" stroke="#ffb84d" stroke-width="3"/><path d="M-9 -3v-7a9 9 0 0 1 18 0v7" fill="none" stroke="#ffb84d" stroke-width="5"/><rect x="-15" y="-4" width="30" height="22" rx="5" fill="#ffb84d"/></g>
-    <g id="no"><rect x="-58" y="-19" width="116" height="38" rx="19" fill="#ff8585"/><text y="6" text-anchor="middle" font-size="18" fill="#2a060a">Rejected</text></g>`;
-  const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
-  path.setAttribute('d', 'M-70 292H218C290 292 320 268 320 214V124');
-  const L = path.getTotalLength();
-  const q = id => svg.querySelector('#' + id), A = q('carA'), B = q('carB'), bay = q('bay'), lock = q('lock'), no = q('no'), num = q('num');
-  const lines = ['Two drivers request spot 3 at the same moment.', 'The database locks the spot and lets one request through.', 'The first booking is saved. The second is rejected.'];
-  let line = -1;
-  scene(svg.closest('.track'), p => {
-    const come = ease(part(p, .04, .36)), go = ease(part(p, .54, .82)), back = ease(part(p, .8, 1));
-    const d = mix(0, 215, come) + go * (L - 215);
-    const a = path.getPointAtLength(d), b = path.getPointAtLength(Math.min(d + 1.5, L)), c = path.getPointAtLength(Math.max(d - 1.5, 0));
-    A.setAttribute('transform', `translate(${a.x} ${a.y}) rotate(${Math.atan2(b.y - c.y, b.x - c.x) * 180 / Math.PI})`);
-    const bx = mix(710, 495, come) + back * 48;
-    B.setAttribute('transform', `translate(${bx} 390) rotate(180)`);
-    B.querySelectorAll('.tail').forEach(t => t.setAttribute('fill', p > .34 ? '#ff4040' : '#a33'));
-    A.querySelector('.beams').setAttribute('opacity', 1 - part(p, .74, .84));
-    const on = ease(part(p, .36, .44)), off = ease(part(p, .54, .62));
-    lock.setAttribute('transform', `translate(320 124) scale(${on * (1 - off)})`);
-    bay.setAttribute('stroke-opacity', on); bay.setAttribute('fill-opacity', on * .16);
-    num.setAttribute('opacity', 1 - on);
-    no.setAttribute('transform', `translate(${bx} 446) scale(${ease(part(p, .68, .76))})`);
-    const i = p < .4 ? 0 : p < .68 ? 1 : 2;
-    if (i !== line) { line = i; says.textContent = lines[i]; if (motion) says.animate([{ opacity: 0, transform: 'translateY(10px)' }, { opacity: 1, transform: 'none' }], 320); }
-  });
-}
-
-/* ---------- Workout chart ---------- */
-{
-  const data = window.WORKOUTS, pick = $('exercise'), plot = $('plot'), C = '#ff7a6b';
-  const day = s => Date.UTC(...s.split('-').map((n, i) => i === 1 ? n - 1 : +n));
-  const show = s => new Date(day(s)).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
-  const GAP = 45 * 864e5; // break the line across long pauses
-  Object.keys(data).forEach(k => pick.append(new Option(k)));
-  const NS = 'http://www.w3.org/2000/svg';
-  let reveal = () => {}, shown = 0;
-  const draw = () => {
-    const rows = data[pick.value], W = plot.clientWidth, H = plot.clientHeight;
-    const m = { l: 38, r: 14, t: 30, b: 28 };
-    const t0 = Date.UTC(2025, 1, 1), t1 = Date.UTC(2026, 6, 1);
-    const top = Math.ceil(Math.max(...rows.map(r => r[1])) / 50) * 50;
-    const x = t => m.l + (t - t0) / (t1 - t0) * (W - m.l - m.r);
-    const y = v => H - m.b - v / top * (H - m.t - m.b);
-    const svg = document.createElementNS(NS, 'svg');
-    svg.setAttribute('role', 'img');
-    svg.setAttribute('aria-label', `${pick.value}: estimated one-rep max for ${rows.length} sessions. The table below has every value.`);
-    const put = (tag, at, text, into = svg) => {
-      const n = document.createElementNS(NS, tag);
-      for (const k in at) n.setAttribute(k, at[k]);
-      if (text != null) n.textContent = text;
-      into.append(n);
-      return n;
-    };
-    for (let v = 0; v <= top; v += top > 100 ? 50 : 25) {
-      put('line', { x1: m.l, x2: W - m.r, y1: y(v), y2: y(v), stroke: v ? '#26304a' : '#6b7799' });
-      put('text', { x: m.l - 8, y: y(v) + 4, 'text-anchor': 'end' }, v);
-    }
-    [[2025, 2, 'Mar 2025'], [2025, 6, 'Jul'], [2025, 10, 'Nov'], [2026, 2, 'Mar 2026']].forEach(([a, b, s]) =>
-      put('text', { x: x(Date.UTC(a, b, 1)), y: H - 6, 'text-anchor': 'middle' }, s));
-    const clip = put('rect', { x: 0, y: -20, height: H + 40, width: W }, null, put('clipPath', { id: 'wipe' }));
-    const ink = put('g', { 'clip-path': 'url(#wipe)' });
-    let d = '';
-    rows.forEach((r, i) => { d += (i && day(r[0]) - day(rows[i - 1][0]) < GAP ? 'L' : 'M') + x(day(r[0])).toFixed(1) + ' ' + y(r[1]).toFixed(1); });
-    put('path', { d, fill: 'none', stroke: C, 'stroke-width': 2.5, 'stroke-linejoin': 'round', 'stroke-linecap': 'round' }, null, ink);
-    rows.forEach(r => put('circle', { cx: x(day(r[0])), cy: y(r[1]), r: 3, fill: C }, null, ink));
-    const head = put('line', { y1: m.t, y2: H - m.b, stroke: C, 'stroke-width': 1.5, opacity: 0 });
-    const best = rows.reduce((a, b) => b[1] > a[1] ? b : a), bx = x(day(best[0]));
-    const peak = put('g', {});
-    put('circle', { cx: bx, cy: y(best[1]), r: 7, fill: C, stroke: '#12182a', 'stroke-width': 2 }, null, peak);
-    put('text', { x: clamp(bx, m.l + 40, W - m.r - 38), y: y(best[1]) - 14, 'text-anchor': 'middle', class: 'peak' }, `Best: ${best[1]} lb`, peak);
-    reveal = p => {
-      shown = p;
-      const e = part(p, .1, .85), px = mix(m.l, W, e);
-      clip.setAttribute('width', px);
-      head.setAttribute('x1', px); head.setAttribute('x2', px);
-      head.setAttribute('opacity', e > 0 && e < 1 ? .8 : 0);
-      peak.style.opacity = ease(clamp((px - bx) / 40));
-    };
-    reveal(shown);
-
-    const rule = put('line', { y1: m.t, y2: H - m.b, stroke: '#fff', visibility: 'hidden' });
-    const dot = put('circle', { r: 7, fill: '#fff', stroke: '#12182a', 'stroke-width': 2, visibility: 'hidden' });
-    const tip = el('div', null, 'tip'); tip.hidden = true;
-    let at = -1;
-    const mark = i => {
-      at = i; const r = rows[i], px = x(day(r[0]));
-      rule.setAttribute('x1', px); rule.setAttribute('x2', px);
-      dot.setAttribute('cx', px); dot.setAttribute('cy', y(r[1]));
-      rule.setAttribute('visibility', 'visible'); dot.setAttribute('visibility', 'visible');
-      tip.replaceChildren(el('b', `${r[1]} lb`), `${show(r[0])}, best set ${r[2]} lb × ${r[3]}`);
-      tip.hidden = false;
-      tip.style.left = clamp(px - tip.offsetWidth / 2, 0, W - tip.offsetWidth) + 'px';
-      tip.style.top = (y(r[1]) < H / 2 ? H - m.b - tip.offsetHeight - 12 : 0) + 'px';
-    };
-    const clear = () => { tip.hidden = true; [rule, dot].forEach(n => n.setAttribute('visibility', 'hidden')); at = -1; };
-    svg.addEventListener('pointermove', e => {
-      const px = e.clientX - svg.getBoundingClientRect().left;
-      mark(rows.reduce((b, r, i) => Math.abs(x(day(r[0])) - px) < Math.abs(x(day(rows[b][0])) - px) ? i : b, 0));
-    });
-    svg.addEventListener('pointerleave', clear);
-    svg.setAttribute('tabindex', '0');
-    svg.addEventListener('blur', clear);
-    svg.addEventListener('keydown', e => {
-      const step = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
-      if (step) { e.preventDefault(); mark(clamp(at + step, 0, rows.length - 1)); }
-    });
-    plot.replaceChildren(svg, tip);
-  };
-  const fill = () => {
-    const rows = data[pick.value];
-    $('chart-note').textContent = `My own logs: the best set from each of ${rows.length} sessions. Gaps are breaks of 45 days or more.`;
-    $('chart-rows').replaceChildren(...rows.map(r => {
-      const tr = el('tr');
-      tr.append(el('td', show(r[0])), el('td', `${r[2]} lb × ${r[3]}`), el('td', `${r[1]} lb`));
-      return tr;
-    }));
-    draw();
-  };
-  pick.addEventListener('change', fill);
-  fill();
-  scene(plot.closest('.track'), p => reveal(p));
-  let w = plot.clientWidth, h = plot.clientHeight;
-  new ResizeObserver(() => { if (plot.clientWidth !== w || plot.clientHeight !== h) { w = plot.clientWidth; h = plot.clientHeight; draw(); } }).observe(plot);
-}
-
-/* ---------- MoneyMate: screens that lift apart into layers ---------- */
-{
-  const W = 860, H = 1660;
-  const screens = [
-    ['assets/moneymate-dashboard.webp', [[32, 140, 796, 188], [32, 356, 386, 126], [442, 356, 386, 126], [32, 510, 386, 126], [442, 510, 386, 126], [32, 664, 796, 534]]],
-    ['assets/moneymate-analytics.webp', [[32, 140, 796, 438], [32, 606, 386, 126], [442, 606, 386, 126], [32, 760, 386, 126], [442, 760, 386, 126], [32, 914, 796, 410]]]
-  ];
-  const phones = screens.map(([src, cuts]) => {
-    const ph = el('div', null, 'phone');
-    ph.append(el('i'));
-    const base = el('span', null, 'base');
-    base.style.cssText = `background:url(${src}) 0 0/100% 100%`;
-    ph.append(base);
-    const layers = cuts.map(([x, y, w, h]) => {
-      const box = `left:${x / W * 100}%;top:${y / H * 100}%;width:${w / W * 100}%;height:${h / H * 100}%;border-radius:${28 / w * 100}%/${28 / h * 100}%;`;
-      const s = el('span'), hole = el('span', null, 'hole'); // hole: what the layer leaves behind
-      hole.style.cssText = box;
-      ph.append(hole);
-      s.style.cssText = `${box}background:url(${src}) ${x / (W - w) * 100}% ${y / (H - h) * 100}%/${W / w * 100}% ${H / h * 100}%`;
-      ph.append(s);
-      return s;
-    });
-    $('phones').append(ph);
-    return { ph, layers };
-  });
-  scene($('phones').closest('.track'), p => {
-    const up = ease(part(p, 0, .75)), lift = Math.sin(part(p, .12, .92) * Math.PI);
-    phones.forEach(({ ph, layers }, i) => {
-      const s = i ? 1 : -1;
-      ph.style.transform = `translateY(${mix(120, i ? 22 : -22, up)}px) rotateX(${mix(58, 4, up)}deg) rotateY(${mix(0, s * -9, up)}deg) rotateZ(${mix(-32, 0, up)}deg) scale(${mix(.86, 1, up)})`;
-      layers.forEach((l, j) => { l.style.transform = `translateZ(${lift * (34 + (j * 37 % 5) * 24) + 1}px)`; });
-    });
-  });
-}
-
-/* ---------- Experience line and contact card ---------- */
-{
-  const jobs = document.querySelector('.jobs'), items = [...jobs.children];
-  scene(jobs, p => {
-    jobs.style.setProperty('--p', p);
-    items.forEach(li => li.classList.toggle('on', p >= 1 || li.offsetTop + 38 < p * jobs.offsetHeight));
-  }, { flow: true });
-
-  const badge = $('badge');
-  if (motion) {
-    scene(badge.closest('section'), p => {
-      const o = 1 - ease(clamp(p * 1.7));
-      badge.style.transform = `translateY(${o * 90}px) rotateX(${o * 58}deg) rotateY(${mix(-9, -34, o)}deg) rotateZ(${mix(3, 16, o)}deg)`;
-    }, { flow: true });
-  }
-}
-
-/* ---------- Ambient light and nav ---------- */
-{
-  const links = [...document.querySelectorAll('.bar nav a')];
-  const seen = new IntersectionObserver(es => es.forEach(e => {
-    if (!e.isIntersecting) return;
-    root.style.setProperty('--glow', e.target.dataset.glow);
-    const id = e.target.closest('.projects') ? 'projects' : e.target.id;
-    links.forEach(a => a.getAttribute('href') === '#' + id ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'));
-  }), { rootMargin: '-50% 0px -49% 0px' });
-  document.querySelectorAll('[data-glow]').forEach(s => seen.observe(s));
-}
+/* ---------- Demos that open on request ---------- */
+document.querySelectorAll('.opener button').forEach(b => b.addEventListener('click', () => {
+  const box = $(b.getAttribute('aria-controls')), show = box.hidden;
+  box.hidden = !show;
+  b.setAttribute('aria-expanded', show);
+  b.textContent = show ? 'Close demo' : 'Try it';
+  if (show && motion) box.animate([{ opacity: 0, transform: 'translateY(12px)' }, { opacity: 1, transform: 'none' }], { duration: 240, easing: 'cubic-bezier(.23,1,.32,1)' });
+}));
 
 /* ---------- Dialogs and copy ---------- */
 {
@@ -493,3 +324,4 @@ if (motion) {
     setTimeout(() => { b.textContent = 'Copy email'; }, 2500);
   });
 }
+
